@@ -29,11 +29,11 @@ Then open the address it prints (usually http://127.0.0.1:8080). `-c-1` turns ca
 
 | File | Purpose |
 |---|---|
-| `index.html` | Page layout: a **Chat** tab (avatar panel with spoken caption and voice toggle, beside the chat window) and a **Play the drum** tab (one drum with an inner circle and an outer ring) |
+| `index.html` | Page layout: a **Chat** tab (avatar panel with the voice toggle, joined to the chat window as one card) and a **Play the drum** tab (one drum with an inner circle and an outer ring) |
 | `style.css` | Styling, including dark mode and a stacked layout for phones |
 | `knowledge.js` | Knowledge base: `SYNONYM_GROUPS`, `KNOWLEDGE_BASE` (topics) and `SOURCES` |
 | `bot.js` | Chat logic: NLP pipeline, intents, replies, speech, drum audio, rendering |
-| `assets/rubi-idle.png`, `assets/rubi-speaking.png` | Rubi's sprites with the background removed: idle, and mouth open while speaking (the team's own images; `avatar.png` is the original) |
+| `assets/rubi-idle.png`, `assets/rubi-speaking.png` | Rubi's sprites with the background removed: idle, and mouth open while speaking (the team's own images; `avatar.png` is the original). `assets/rubi-face.png` is a crop of Rubi's face for the top bar |
 | `audio/` | Drum recordings go here (see `audio/PUT_AUDIO_HERE.txt`) |
 
 `knowledge.js` and `bot.js` are loaded with `<script>` tags, not `fetch()`, so the site works straight from `file://`.
@@ -58,7 +58,7 @@ Then open the address it prints (usually http://127.0.0.1:8080). `-c-1` turns ca
 | Off-topic handling: ruby gemstone, Ruby programming language, other subjects | `replyRuby()`, `OFF_TOPIC_WORDS` |
 | Remembers the name and last topic, and uses them in replies | `state`, `answerTopic()`, "what's my name?", "what were we talking about?" |
 | One playable drum on a separate **Play the drum** tab: the inner circle and outer ring play different tones, plus a rhythm button (click, or keys S / A / D). Typed commands work in the chat ("hit the drum", "hit the outer drum", "play a rhythm", "open the drum tab") | `switchTab()`, `playDrum()`, `detectDrumCommand()` |
-| Speech with a mute toggle, caption shown in the avatar panel | §7 Speech in `bot.js` |
+| Speech with a mute toggle; Rubi bounces when she starts talking and bobs until she finishes | §7 Speech in `bot.js` |
 | Follow-up suggestions from each topic's `related` field | `suggestionText()`, `replyMore()` ("tell me more") |
 | try/catch around audio and speech, with messages when unsupported | `playDrum()`, `playSynth()`, `speak()`, `initSpeech()` |
 | Asking a question before giving a name: Rubi remembers it and answers after | `state.pendingQuestion` |

@@ -12,7 +12,7 @@
 <body>
 
   <header class="site-header">
-    <img class="site-logo" src="assets/rubi-idle.png" alt="" width="44" height="44">
+    <img class="site-logo" src="assets/rubi-face.png" alt="" width="44" height="44">
     <div>
       <h1><span data-bot-name>Rubi</span></h1>
       <p class="tagline">Your guide to the rebana ubi</p>
@@ -27,8 +27,8 @@
 
   <main class="layout tab-panel" id="panelChat" role="tabpanel" aria-labelledby="tabChat">
 
-    <!-- Avatar panel: avatar, spoken caption, voice toggle -->
-    <aside class="avatar-panel" id="avatarPanel" aria-label="Avatar, voice and drum pads">
+    <!-- Avatar panel: avatar and voice toggle, joined to the chat window -->
+    <aside class="avatar-panel" id="avatarPanel" aria-label="Avatar and voice">
       <!-- Two sprites stacked on top of each other: the speaking one shows while Rubi talks -->
       <div class="avatar-stage">
         <div class="avatar-sprite" id="avatarSprite">
@@ -37,11 +37,6 @@
           <img class="sprite sprite-speaking" id="avatarTalkImg" src="assets/rubi-speaking.png" alt="" aria-hidden="true">
         </div>
         <div class="avatar-shadow" aria-hidden="true"></div>
-      </div>
-
-      <div class="speech-box">
-        <p class="speech-label"><span data-bot-name>Rubi</span> says</p>
-        <p class="speech-caption" id="speechCaption">…</p>
       </div>
 
       <div class="voice-controls">

@@ -106,38 +106,35 @@ a { color: var(--accent); word-break: break-all; }
   color: var(--text-muted);
 }
 
-/* ---------- Layout: avatar panel beside the chat ---------- */
+/* ---------- Layout: one card, avatar panel joined to the chat ---------- */
 .layout {
-  flex: 1;
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 24px;
+  width: calc(100% - 48px);
+  max-width: 1052px;
+  margin: 0 auto 20px;
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
+  grid-template-columns: 280px minmax(0, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);   /* square corner under the tab */
+  box-shadow: var(--shadow);
+  overflow: hidden;
 }
 
 /* ---------- Avatar panel ---------- */
 .avatar-panel {
-  position: sticky;
-  top: 20px;
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  background: radial-gradient(circle at 50% 42%, var(--surface) 0%, var(--surface-alt) 75%);
+  border-right: 1px solid var(--border);
 }
 
 /* Rubi sprite: idle and speaking images stacked, no frame */
 .avatar-stage {
   position: relative;
   width: 230px;
-  margin: 24px auto 0;
+  margin: auto;                  /* centred in the panel, voice controls below */
   padding-bottom: 14px;          /* room for the ground shadow */
 }
 .avatar-sprite {
@@ -188,9 +185,28 @@ a { color: var(--accent); word-break: break-all; }
   50%      { transform: translateX(-50%) scaleX(0.94); }
 }
 
-/* Speaking: Rubi hops up and down with a clear squash and stretch and a little sway */
-.avatar-panel.is-speaking .avatar-sprite { animation: bob 0.5s ease-in-out infinite; }
-.avatar-panel.is-speaking .avatar-shadow { animation: bob-shadow 0.5s ease-in-out infinite; }
+/* Speaking: one big bounce when Rubi starts talking, then she keeps hopping
+   up and down with squash and stretch and a little sway until she finishes.
+   The bob waits for the bounce to end (its 0.7s delay), then takes over. */
+.avatar-panel.is-speaking .avatar-sprite {
+  animation: start-bounce 0.7s ease-out, bob 0.5s ease-in-out 0.7s infinite;
+}
+.avatar-panel.is-speaking .avatar-shadow {
+  animation: start-bounce-shadow 0.7s ease-out, bob-shadow 0.5s ease-in-out 0.7s infinite;
+}
+@keyframes start-bounce {
+  0%   { transform: translateY(0)    scale(1, 1); }
+  12%  { transform: translateY(0)    scale(1.14, 0.84); }   /* crouch */
+  38%  { transform: translateY(-24%) scale(0.9, 1.12); }    /* jump */
+  62%  { transform: translateY(0)    scale(1.12, 0.88); }   /* land */
+  80%  { transform: translateY(-6%)  scale(0.97, 1.04); }   /* small rebound */
+  100% { transform: translateY(0)    scale(1.08, 0.92); }   /* matches the first bob frame */
+}
+@keyframes start-bounce-shadow {
+  0%, 12%, 62%, 100% { transform: translateX(-50%) scaleX(1.05); opacity: 1; }
+  38%                { transform: translateX(-50%) scaleX(0.5);  opacity: 0.35; }
+  80%                { transform: translateX(-50%) scaleX(0.85); opacity: 0.8; }
+}
 @keyframes bob {
   0%   { transform: translateY(0)     rotate(0deg)    scale(1.08, 0.92); }
   25%  { transform: translateY(-7%) rotate(-3deg)   scale(0.96, 1.05); }
@@ -211,40 +227,7 @@ a { color: var(--accent); word-break: break-all; }
   100% { transform: scale(1); }
 }
 
-.speech-box {
-  position: relative;
-  padding: 12px 14px;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-.speech-box::before {          /* little tail pointing at the avatar */
-  content: "";
-  position: absolute;
-  top: -8px; left: 50%;
-  width: 14px; height: 14px;
-  background: var(--surface-alt);
-  border-left: 1px solid var(--border);
-  border-top: 1px solid var(--border);
-  transform: translateX(-50%) rotate(45deg);
-}
-.speech-label {
-  margin: 0 0 4px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-.speech-caption {
-  margin: 0;
-  font-size: 0.9rem;
-  max-height: 7.5em;
-  overflow-y: auto;
-}
-.avatar-panel.is-speaking .speech-caption { color: var(--accent); }
-
-.voice-controls { display: flex; flex-direction: column; gap: 6px; }
+.voice-controls { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .btn-voice {
   padding: 8px 14px;
   border: 1px solid var(--border);
@@ -409,10 +392,6 @@ a { color: var(--accent); word-break: break-all; }
   height: calc(100vh - 200px);
   min-height: 460px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
 }
 .chat-header {
   display: flex;
@@ -508,8 +487,33 @@ a { color: var(--accent); word-break: break-all; }
   letter-spacing: 0.04em;
   vertical-align: 1px;
 }
-.source { font-size: 0.8rem; color: var(--text-muted); margin: 0 0 6px; }
-.source-list { margin: 2px 0 0; padding-left: 18px; }
+/* Sources: a closed dropdown under the answer */
+.source { font-size: 0.8rem; color: var(--text-muted); margin: 4px 0 6px; }
+.source summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.source summary::-webkit-details-marker { display: none; }
+.source summary::before {
+  content: "";
+  width: 0; height: 0;
+  border-left: 5px solid currentColor;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  transition: transform 0.15s;
+}
+.source[open] summary::before { transform: rotate(90deg); }
+.source summary:hover { border-color: var(--wood); color: var(--text); }
+.source summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.source-list { margin: 6px 0 0; padding-left: 18px; }
 .source-list li { margin-bottom: 2px; }
 .source--placeholder { font-style: italic; }
 .suggest { font-size: 0.9rem; color: var(--wood); font-style: italic; }
@@ -570,24 +574,23 @@ a { color: var(--accent); word-break: break-all; }
   .tab { flex: 1; padding: 10px 8px; }
   .layout {
     grid-template-columns: 1fr;
-    padding: 0 16px;
-    gap: 12px;
+    width: calc(100% - 32px);
   }
   .drum-panel { padding: 0 16px; }
   .drum-card { padding: 24px 16px; }
   .drum-outer { border-width: 10px; }
   .drum-zone { font-size: 0.9rem; }
   .avatar-panel {
-    position: static;
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    gap: 10px 14px;
-    padding: 12px;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
   }
-  .avatar-stage { width: 96px; margin: 14px 0 0; padding-bottom: 8px; }
+  .avatar-stage { width: 96px; margin: 18px 0 0; padding-bottom: 8px; flex: none; }
   .avatar-shadow { height: 8px; }
-  .speech-box::before { display: none; }
-  .voice-controls { grid-column: 1 / -1; flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .voice-controls { align-items: flex-start; text-align: left; }
   .chat { height: 70vh; min-height: 380px; }
   .bubble { max-width: 90%; }
 }

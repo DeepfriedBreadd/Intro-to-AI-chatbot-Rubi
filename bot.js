@@ -887,7 +887,8 @@ const speech = {
   unlocked: true,
   voice: null,
   pending: [],
-  idleTimer: null
+  idleTimer: null,
+  talkUntil: 0         // when the silent "talking" animation should end (voice off)
 };
 
 function initSpeech() {
@@ -961,7 +962,7 @@ function speak(text) {
       utterance.lang = speech.voice ? speech.voice.lang : "en-GB";
       utterance.rate = 1;
       utterance.pitch = 1.1;
-      utterance.onstart = () => setSpeaking(true, sentence.trim());
+      utterance.onstart = () => setSpeaking(true);
       utterance.onend = () => setSpeaking(false);
       utterance.onerror = event => {
         setSpeaking(false);
@@ -982,11 +983,13 @@ function speak(text) {
 }
 
 function stopSpeaking() {
-  if (!speech.supported) return;
-  try {
-    window.speechSynthesis.cancel();
-  } catch (err) {
-    console.warn("Could not stop speech:", err);
+  speech.talkUntil = 0;
+  if (speech.supported) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch (err) {
+      console.warn("Could not stop speech:", err);
+    }
   }
   setSpeaking(false);
 }
@@ -1014,24 +1017,33 @@ function updateMuteButton() {
  * Used when the reply is not read aloud, so the avatar still reacts.
  */
 function animateTalking(text) {
-  clearTimeout(speech.idleTimer);
-  ui.avatarPanel.classList.add("is-speaking");
   const ms = Math.min(Math.max(String(text).length * 40, 900), 3500);
-  speech.idleTimer = setTimeout(() => ui.avatarPanel.classList.remove("is-speaking"), ms);
+  speech.talkUntil = Math.max(speech.talkUntil, Date.now() + ms);
+  setSpeaking(true);
+  setSpeaking(false, ms);
 }
 
-/** Avatar animation + caption while speaking. */
-function setSpeaking(isSpeaking, sentence) {
+/**
+ * Avatar animation while Rubi talks. Adding "is-speaking" plays one bounce,
+ * then she keeps bobbing (see style.css). The class stays on between
+ * sentences and between queued messages, so the bounce only happens when she
+ * starts talking and the bobbing stops once the whole reply is finished.
+ */
+function setSpeaking(isSpeaking, delay = 250) {
   clearTimeout(speech.idleTimer);
   if (isSpeaking) {
     ui.avatarPanel.classList.add("is-speaking");
-    if (sentence) ui.caption.textContent = sentence;
-  } else {
-    // short delay so the animation doesn't flicker between sentences
-    speech.idleTimer = setTimeout(() => {
-      if (!speech.supported || !window.speechSynthesis.speaking) ui.avatarPanel.classList.remove("is-speaking");
-    }, 200);
+    return;
   }
+  speech.idleTimer = setTimeout(() => {
+    // Silent talking (voice off): check again when it is due to end
+    const silentLeft = speech.talkUntil - Date.now();
+    if (silentLeft > 0) return setSpeaking(false, silentLeft);
+    // Otherwise the next utterance's onend, or botSay when its message is done, checks again
+    const stillTalking = botBusy > 0 ||
+      (speech.supported && (window.speechSynthesis.speaking || window.speechSynthesis.pending));
+    if (!stillTalking) ui.avatarPanel.classList.remove("is-speaking");
+  }, delay);
 }
 
 function setVoiceStatus(text) {
@@ -1144,6 +1156,7 @@ function setPadStatus(text) {
  * ===================================================================== */
 const ui = {};
 let botQueue = Promise.resolve();      // keeps bot messages in order
+let botBusy = 0;                       // bot messages queued but not shown yet
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -1217,8 +1230,10 @@ function renderBotMessage(parts) {
     } else if (part.type === "source") {
       // Several references are separated by " | " in knowledge.js
       const refs = String(part.text).split(" | ");
-      const box = el("div", "source" + (isPlaceholder(part.text) ? " source--placeholder" : ""));
-      box.append(el("strong", null, refs.length > 1 ? "Sources:" : "Source:"));
+      // A closed dropdown, so the references don't crowd the answer
+      const box = el("details", "source" + (isPlaceholder(part.text) ? " source--placeholder" : ""));
+      box.append(el("summary", null, refs.length > 1 ? `Sources (${refs.length})` : "Source"));
+      box.addEventListener("toggle", () => { if (box.open) box.scrollIntoView({ block: "nearest" }); });
       const ul = el("ul", "source-list");
       refs.forEach(ref => {
         const li = el("li");
@@ -1266,6 +1281,7 @@ function wait(ms) {
 
 /** Queue a bot message: typing dots, then the message, then speech. */
 function botSay(parts) {
+  botBusy++;
   botQueue = botQueue.then(async () => {
     const length = parts.reduce((sum, p) => sum + String(p.text || "").length, 0);
     const typing = showTyping();
@@ -1275,12 +1291,15 @@ function botSay(parts) {
 
     const spoken = speechFor(parts);
     if (spoken) {
-      ui.caption.textContent = cleanForSpeech(spoken);
       speak(spoken);
-      // With the voice off (or unavailable) Rubi still "talks" for a moment
-      if (!speech.supported || speech.muted) animateTalking(spoken);
+      // With the voice off, unavailable or not allowed yet, Rubi still "talks" for a moment
+      if (!speech.supported || speech.muted || !speech.unlocked) animateTalking(spoken);
     }
-  }).catch(err => console.error("Could not show message:", err));
+  }).catch(err => console.error("Could not show message:", err))
+    .finally(() => {
+      botBusy--;
+      setSpeaking(false);    // stop bobbing if this was the last thing to say
+    });
   return botQueue;
 }
 
@@ -1293,7 +1312,6 @@ function bindUi() {
   ui.input = document.getElementById("userInput");
   ui.muteBtn = document.getElementById("muteBtn");
   ui.voiceStatus = document.getElementById("voiceStatus");
-  ui.caption = document.getElementById("speechCaption");
   ui.avatarPanel = document.getElementById("avatarPanel");
   ui.avatarImg = document.getElementById("avatarImg");
   ui.padStatus = document.getElementById("padStatus");
