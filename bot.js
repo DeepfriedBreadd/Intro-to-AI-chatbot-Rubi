@@ -915,7 +915,20 @@ function initSpeech() {
 
   // Before the first click/key press, Chrome refuses to speak [R6][R7]
   if (navigator.userActivation && !navigator.userActivation.hasBeenActive) speech.unlocked = false;
-  ["pointerdown", "keydown"].forEach(evt => document.addEventListener(evt, unlockSpeech));
+  // A touch only counts once the finger lifts, so phones and tablets unlock on pointerup/touchend
+  ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(evt =>
+    document.addEventListener(evt, unlockSpeech, { passive: true }));
+}
+
+/** True while the browser treats the current event as a real user interaction [R6]. */
+function interactionActive() {
+  return !navigator.userActivation || navigator.userActivation.isActive;
+}
+
+/** The hint shown until speech is allowed, worded for touch screens or mouse and keyboard. */
+function voiceHint() {
+  const touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  return touch ? "Tap anywhere to hear my voice." : "Click anywhere or press a key to hear my voice.";
 }
 
 /** Prefer an English voice; keep the browser default otherwise. */
@@ -926,11 +939,21 @@ function pickVoice() {
 }
 
 function unlockSpeech() {
-  if (speech.unlocked) return;
+  if (speech.unlocked || !interactionActive()) return;
   speech.unlocked = true;
   setVoiceStatus("");
   const queued = speech.pending.splice(0).slice(-3);   // only the latest few, not a long backlog
-  queued.forEach(speak);
+  if (queued.length) {
+    queued.forEach(speak);
+  } else {
+    // iPhone and iPad Safari only allow speech once something was spoken from a tap,
+    // so speak a silent utterance now to allow the replies that come later
+    try {
+      const silent = new SpeechSynthesisUtterance(" ");
+      silent.volume = 0;
+      window.speechSynthesis.speak(silent);
+    } catch (err) { /* nothing to prime */ }
+  }
 }
 
 /** Strip emoji and URLs that sound odd when read aloud. */
@@ -949,7 +972,7 @@ function speak(text) {
 
   if (!speech.unlocked) {
     speech.pending.push(clean);
-    setVoiceStatus("Click anywhere or press a key to hear my voice.");
+    setVoiceStatus(voiceHint());
     return;
   }
 
@@ -969,7 +992,7 @@ function speak(text) {
         if (event.error === "not-allowed") {
           speech.unlocked = false;
           speech.pending.push(sentence.trim());
-          setVoiceStatus("Click anywhere or press a key to hear my voice.");
+          setVoiceStatus(voiceHint());
         } else if (event.error !== "interrupted" && event.error !== "canceled") {
           console.warn("Speech error:", event.error);
         }
@@ -1057,6 +1080,22 @@ function setVoiceStatus(text) {
  *    in [R5].
  * ===================================================================== */
 let audioCtx = null;
+
+/**
+ * Start Web Audio from a real tap or key press. iPhone and iPad Safari keep an
+ * audio context silent unless it was started from one, and the stand-in drum
+ * sound only plays after the missing sample has failed to load, which is too
+ * late to count. Once started here it stays allowed for later hits.
+ */
+function primeAudio() {
+  if (!interactionActive()) return;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+  try {
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state !== "running") audioCtx.resume();
+  } catch (err) { /* no audio support; playDrum reports it */ }
+}
 
 /**
  * Play a drum sound. Resolves to "sample" (recording played),
@@ -1351,6 +1390,10 @@ function bindUi() {
   });
 
   ui.muteBtn.addEventListener("click", () => setMuted(!speech.muted));
+
+  // Allow drum sounds from the first tap or key press (needed on iPhone and iPad)
+  ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(evt =>
+    document.addEventListener(evt, primeAudio, { passive: true }));
 
   // The drum zones (inner, outer) and the rhythm button
   document.querySelectorAll("#panelDrum [data-sound]").forEach(pad => {
