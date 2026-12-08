@@ -595,6 +595,11 @@ a { color: var(--accent); word-break: break-all; }
   .bubble { max-width: 90%; }
 }
 
+/* Reduced motion (for example Windows with "Animation effects" off): stop the
+   page's other animations, but keep Rubi's avatar moving. Her bounce and bob
+   are how she shows she is talking. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *:not(.avatar-sprite, .avatar-shadow), *::before, *::after {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
 }
