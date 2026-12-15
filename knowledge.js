@@ -15,6 +15,11 @@
  *                   semantic network. Rubi suggests these as follow-ups.
  *        answer   : the reply text
  *        source   : APA 7th reference for the answer
+ *        media    : (optional) pictures or videos shown under the answer.
+ *                   Images: { type: "image", src, alt, caption, credit,
+ *                   license, page } from Wikimedia Commons, shown with
+ *                   their author and licence. Videos: { type: "video",
+ *                   youtube (the video id), caption, credit }.
  *   2b. SECTIONS      – the five areas that group the topics in the menu.
  *   3. SOURCES        – the sources from "Source Links.txt".
  *
@@ -67,8 +72,9 @@ const SYNONYM_GROUPS = {
 const KNOWLEDGE_BASE = [
   {
     topic: "Overview",
+    media: [{ type: "image", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Big_drums_from_Kelantan_province%2C_Malaysia.jpg/960px-Big_drums_from_Kelantan_province%2C_Malaysia.jpg", alt: "Several brightly painted rebana ubi drums on their stands, with a padded beater resting on one of them", caption: "Rebana ubi drums from Kelantan", credit: "DTH-BD-NVT", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Big_drums_from_Kelantan_province,_Malaysia.jpg" }],
     keywords: ["overview", "introduction", "intro", "definition", "define", "describe", "description", "basics", "general"],
-    synonyms: ["explain", "summary", "in general", "general information"],
+    synonyms: ["explain", "summary", "in general", "general information", "picture", "pictures", "photo", "photos", "image", "images"],
     related: ["Name and meaning", "History", "Region", "Parts", "Size and weight", "Craftsmen", "Decoration", "Playing technique", "Rhythms", "Performances and festivals", "Cultural significance"],
     answer: "The rebana ubi is a large traditional Malay drum from Kelantan, on the east coast of Peninsular Malaysia. It is a membranophone: a single face of buffalo hide stretched over a hollow wooden body. It is the largest drum in the rebana family and the only one brightly decorated on both its body and its face. It is played in groups for celebrations, especially after the rice harvest, as well as for ceremonies and competitions.",
     source: "PUSAKA. (n.d.). Rebana ubi (Kelantan). Retrieved October 29, 2026, from https://www.pusaka.org/communities-rebana-ubi | Siti Hajar Abdul Halim. (2024). Persepsi masyarakat di Kampung Gelang Mas, Pasir Mas, Kelantan terhadap alat muzik rebana ubi [Undergraduate final year project report, Universiti Malaysia Kelantan]. UMK Digital Special Collection. https://discol.umk.edu.my/id/eprint/14252/ | Dewan Bahasa dan Pustaka. (n.d.). Ubi. In Pusat Rujukan Persuratan Melayu. Retrieved October 29, 2026, from https://prpm.dbp.gov.my/Cari1?d=371752&keyword=Ubi"
@@ -91,14 +97,16 @@ const KNOWLEDGE_BASE = [
   },
   {
     topic: "Region",
+    media: [{ type: "image", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Kelantan_in_Malaysia.svg/500px-Kelantan_in_Malaysia.svg.png", alt: "Map of Malaysia with the state of Kelantan highlighted in the north-east of Peninsular Malaysia", caption: "Kelantan, on the east coast of Peninsular Malaysia", credit: "TUBS", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Kelantan_in_Malaysia.svg" }],
     keywords: ["region"],
-    synonyms: ["where", "which state", "where is it from", "popular", "malaysia", "kelantan", "terengganu", "kota bharu", "pasir mas", "east coast"],
+    synonyms: ["where", "which state", "where is it from", "popular", "malaysia", "kelantan", "terengganu", "kota bharu", "pasir mas", "east coast", "where are you from", "where do you come from"],
     related: ["Overview"],
     answer: "The rebana ubi belongs to the east coast of Peninsular Malaysia, especially Kelantan, where it was seen as part of the state's identity. Communities that still make and play it include Kampung Baru Pupuk, home of master craftsman Mat Yaacob bin Awang Besar, and Banggol Perdana in Pasir Mas, home of the Amok Perdana group. Today it is often performed at Gelanggang Seni in Kota Bharu.",
     source: "PUSAKA. (n.d.). Rebana ubi (Kelantan). Retrieved October 29, 2026, from https://www.pusaka.org/communities-rebana-ubi | Akhi Sahrul. (n.d.). The uniqueness of rebana ubi Kelantan. Qiadah: Majalah Korporat PMBK, (17), 58. Retrieved October 29, 2026, from https://www.pmbk.gov.my/majalah_qiadah/online_read/qiadah_17/files/basic-html/page58.html | Kraftangan Malaysia. (n.d.-b). Encik Mat Yaacob bin Awang Besar: Adiguru Kraf Rebana Ubi. Retrieved October 29, 2026, from https://kraftangan.gov.my/en/info/master-craftsmen/encik-mat-yaacob-bin-awang-besar"
   },
   {
     topic: "Parts",
+    media: [{ type: "image", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/YosriRebanaUbi.jpg/960px-YosriRebanaUbi.jpg", alt: "A rebana ubi seen from the side, with rattan lacing around its body and long wooden wedges fanning out around it", caption: "The rattan lacing and the wooden wedges (baji) that keep the skin tight", credit: "Mohamed Yosri Mohamed Yong", license: "GFDL", page: "https://commons.wikimedia.org/wiki/File:YosriRebanaUbi.jpg" }],
     keywords: ["part"],
     synonyms: ["consist", "consists", "skin", "head", "rope", "rattan", "frame"],
     related: ["Materials", "Tuning and sound", "Overview"],
@@ -123,6 +131,7 @@ const KNOWLEDGE_BASE = [
   },
   {
     topic: "Making the drum",
+    media: [{ type: "video", youtube: "JnY9TdUYc5I", caption: "Jejak Semangat Rebana Ubi: how a rebana ubi is made (in Malay, 5 min)", credit: "Universiti Malaysia Kelantan (OfficialUMK)" }],
     keywords: ["make"],
     synonyms: ["process", "steps", "how long", "procedure", "handmade"],
     related: ["Craftsmen"],
@@ -139,8 +148,9 @@ const KNOWLEDGE_BASE = [
   },
   {
     topic: "Decoration",
+    media: [{ type: "image", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Rebana_di_Muzium_Kelantan_2024.jpg/960px-Rebana_di_Muzium_Kelantan_2024.jpg", alt: "The painted face of a rebana ubi, with red flowers and green leaves around the drum skin", caption: "A decorated rebana ubi at the Kelantan State Museum", credit: "Taufik", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Rebana_di_Muzium_Kelantan_2024.jpg" }],
     keywords: ["decoration"],
-    synonyms: ["look like", "looks like", "appearance", "beautiful", "pretty", "coat of arms", "crown", "kijang", "moon", "star"],
+    synonyms: ["look like", "looks like", "appearance", "beautiful", "pretty", "coat of arms", "crown", "kijang", "moon", "star", "how do you look", "what do you look like", "your look", "look"],
     related: ["Overview"],
     answer: "The rebana ubi is the only rebana decorated on both its body and its face. Drums are painted in bright colours with geometric or nature motifs. Many are topped with a large carved Kelantan coat of arms: a crown, a pair of kijang (barking deer), a crescent moon and a five-pointed star. Some drums carry the emblem of their group or village. Decoration also counts in competitions, where drums are judged on their decoration as well as their sound.",
     source: "PUSAKA. (n.d.). Rebana ubi (Kelantan). Retrieved October 29, 2026, from https://www.pusaka.org/communities-rebana-ubi | Dewan Bahasa dan Pustaka. (n.d.). Ubi. In Pusat Rujukan Persuratan Melayu. Retrieved October 29, 2026, from https://prpm.dbp.gov.my/Cari1?d=371752&keyword=Ubi | Kraftangan Malaysia. (n.d.-b). Encik Mat Yaacob bin Awang Besar: Adiguru Kraf Rebana Ubi. Retrieved October 29, 2026, from https://kraftangan.gov.my/en/info/master-craftsmen/encik-mat-yaacob-bin-awang-besar | Akhi Sahrul. (n.d.). The uniqueness of rebana ubi Kelantan. Qiadah: Majalah Korporat PMBK, (17), 58. Retrieved October 29, 2026, from https://www.pmbk.gov.my/majalah_qiadah/online_read/qiadah_17/files/basic-html/page58.html"
@@ -155,8 +165,9 @@ const KNOWLEDGE_BASE = [
   },
   {
     topic: "Playing technique",
+    media: [{ type: "video", youtube: "3b8ws1Z2OtQ", caption: "Seni Budaya Digital: making and playing the rebana ubi and kertuk (in Malay, 21 min)", credit: "Jabatan Kebudayaan dan Kesenian Negara (JKKN) Kelantan" }],
     keywords: ["play"],
-    synonyms: ["how to play", "how do you play", "how is it played", "hold", "position", "stick", "sticks", "hands"],
+    synonyms: ["how to play", "how do you play", "how is it played", "hold", "position", "stick", "sticks", "hands", "video", "videos", "watch", "how are you played"],
     related: ["Overview"],
     answer: "The rebana ubi is either hung up or stood upright on the ground, and the skin is struck with the hand or a padded beater. It is played in pairs, traditionally at night in the open. In competitions, two people play each drum, standing on either side of it: the player on the right strikes with the left hand, and the player on the left strikes with the right hand.",
     source: "Dewan Bahasa dan Pustaka. (n.d.). Ubi. In Pusat Rujukan Persuratan Melayu. Retrieved October 29, 2026, from https://prpm.dbp.gov.my/Cari1?d=371752&keyword=Ubi | Kraftangan Malaysia. (n.d.-a). Allahyarham Tuan Haji Mahmood bin Abdul Latif: Adiguru Kraf Rebana Ubi. Retrieved October 29, 2026, from https://kraftangan.gov.my/en/info/master-craftsmen/allahyarham-tuan-haji-mahmood-bin-abdul-latif | Akhi Sahrul. (n.d.). The uniqueness of rebana ubi Kelantan. Qiadah: Majalah Korporat PMBK, (17), 58. Retrieved October 29, 2026, from https://www.pmbk.gov.my/majalah_qiadah/online_read/qiadah_17/files/basic-html/page58.html"
@@ -171,6 +182,7 @@ const KNOWLEDGE_BASE = [
   },
   {
     topic: "Performances and festivals",
+    media: [{ type: "video", youtube: "F4TN04oQdnI", caption: "A rebana ubi performance (1 min)", credit: "PUSAKA (PentasPusaka)" }],
     keywords: ["performance"],
     synonyms: ["when is it played", "where is it played", "groups", "team", "teams", "audience", "wedding", "weddings", "harvest", "gelanggang seni", "ttewas bano", "harvest festival"],
     related: ["Overview"],
@@ -195,6 +207,7 @@ const KNOWLEDGE_BASE = [
   },
   {
     topic: "Museums and collections",
+    media: [{ type: "image", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/National_Museum_of_Ethnology%2C_Osaka_-_Rebana_Ubi_-_Kelantan_in_Malaysia_-_Collected_in_2007.jpg/960px-National_Museum_of_Ethnology%2C_Osaka_-_Rebana_Ubi_-_Kelantan_in_Malaysia_-_Collected_in_2007.jpg", alt: "A painted rebana ubi on display in a museum, with its wedges spread out around the drum", caption: "A rebana ubi from Kelantan, collected in 2007, at the National Museum of Ethnology in Osaka, Japan", credit: "Yanajin33", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:National_Museum_of_Ethnology,_Osaka_-_Rebana_Ubi_-_Kelantan_in_Malaysia_-_Collected_in_2007.jpg" }],
     keywords: ["museum"],
     synonyms: ["where can i see", "where to see", "visit", "where can i find"],
     related: ["Preservation"],

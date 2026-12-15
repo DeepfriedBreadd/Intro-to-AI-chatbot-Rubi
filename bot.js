@@ -748,6 +748,8 @@ function answerTopic(entry, options = {}) {
       ? `My team is still researching the verified answer about ${entry.topic}.`
       : entry.answer
   });
+  // Pictures and videos for the topic go between the answer and its sources
+  (entry.media || []).forEach(item => parts.push({ type: "media", media: item }));
   parts.push({ type: "source", text: entry.source });
 
   state.lastTopic = entry;
@@ -1239,7 +1241,7 @@ function addUserMessage(text) {
   scrollToBottom();
 }
 
-/** Draw one bot message made of parts: text, answer, list, source, suggest, note. */
+/** Draw one bot message made of parts: text, answer, media, list, source, suggest, note. */
 function renderBotMessage(parts) {
   const row = el("div", "msg msg--bot");
 
@@ -1266,6 +1268,8 @@ function renderBotMessage(parts) {
       if (part.placeholder) p.append(el("span", "badge", "Placeholder"));
       p.append(document.createTextNode(part.placeholder ? part.text.replace(/^PLACEHOLDER:?\s*/i, "") : part.text));
       bubble.append(p);
+    } else if (part.type === "media") {
+      bubble.append(renderMedia(part.media, row));
     } else if (part.type === "source") {
       // Several references are separated by " | " in knowledge.js
       const refs = String(part.text).split(" | ");
@@ -1293,6 +1297,91 @@ function renderBotMessage(parts) {
   row.append(bubble);
   ui.chatLog.append(row);
   scrollToBottom();
+}
+
+/** Licence pages for the image credits. */
+const LICENSE_URLS = {
+  "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "GFDL": "https://www.gnu.org/licenses/fdl-1.3.html"
+};
+
+/** A link that opens in a new tab. */
+function externalLink(text, href) {
+  const a = el("a", null, text);
+  a.href = href;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  return a;
+}
+
+/**
+ * Draw a picture or video from a topic's `media` list, with its caption and credit.
+ * Images come from Wikimedia Commons and must show their author and licence.
+ * Videos show the YouTube thumbnail first and only load YouTube when clicked.
+ */
+function renderMedia(item, row) {
+  const figure = el("figure", "media" + (item.type === "video" ? " media--video" : ""));
+  const caption = el("figcaption");
+  caption.append(el("span", "media-caption", item.caption));
+
+  // Keep the chat scrolled to the bottom once the picture has its real height
+  const keepAtBottom = () => { if (row === ui.chatLog.lastElementChild) scrollToBottom(); };
+
+  if (item.type === "video") {
+    const watchUrl = `https://www.youtube.com/watch?v=${item.youtube}`;
+    const thumb = el("button", "video-thumb");
+    thumb.type = "button";
+    thumb.setAttribute("aria-label", `Play video: ${item.caption}`);
+    const img = el("img");
+    img.src = `https://i.ytimg.com/vi/${item.youtube}/hqdefault.jpg`;
+    img.alt = "";
+    img.addEventListener("load", keepAtBottom);
+    thumb.append(img, el("span", "play-icon"));
+    thumb.addEventListener("click", () => {
+      stopSpeaking();
+      // YouTube refuses to play inside pages opened from a file (file://), so open it there instead
+      if (!/^https?:$/.test(location.protocol)) {
+        window.open(watchUrl, "_blank", "noopener");
+        return;
+      }
+      const frame = el("iframe", "video-frame");
+      frame.src = `https://www.youtube-nocookie.com/embed/${item.youtube}?autoplay=1&rel=0`;
+      frame.title = item.caption;
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      thumb.replaceWith(frame);
+    });
+    figure.append(thumb);
+
+    const credit = el("span", "media-credit", `Video: ${item.credit}, on `);
+    credit.append(externalLink("YouTube", watchUrl));
+    caption.append(credit);
+  } else {
+    const link = externalLink("", item.page);
+    link.setAttribute("aria-label", `${item.alt} (opens the picture on Wikimedia Commons)`);
+    const img = el("img");
+    img.src = item.src;
+    img.alt = item.alt;
+    img.decoding = "async";
+    img.addEventListener("load", keepAtBottom);
+    // Offline or blocked: say so instead of showing a broken picture
+    img.addEventListener("error", () => {
+      link.replaceWith(el("p", "media-missing", "The picture could not load. Use the link below to see it on Wikimedia Commons."));
+    });
+    link.append(img);
+    figure.append(link);
+
+    const credit = el("span", "media-credit", `Image: ${item.credit}, `);
+    credit.append(LICENSE_URLS[item.license] ? externalLink(item.license, LICENSE_URLS[item.license]) : document.createTextNode(item.license));
+    credit.append(document.createTextNode(", via "));
+    credit.append(externalLink("Wikimedia Commons", item.page));
+    caption.append(credit);
+  }
+
+  figure.append(caption);
+  return figure;
 }
 
 /** What Rubi says aloud for a message (sources, notes and links are skipped). */

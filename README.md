@@ -58,6 +58,7 @@ Then open the address it prints (usually http://127.0.0.1:8080). `-c-1` turns ca
 | Off-topic handling: ruby gemstone, Ruby programming language, other subjects | `replyRuby()`, `OFF_TOPIC_WORDS` |
 | Remembers the name and last topic, and uses them in replies | `state`, `answerTopic()`, "what's my name?", "what were we talking about?" |
 | One playable drum on a separate **Play the drum** tab: the inner circle and outer ring play different tones, plus a rhythm button (click, or keys S / A / D). Typed commands work in the chat ("hit the drum", "hit the outer drum", "play a rhythm", "open the drum tab") | `switchTab()`, `playDrum()`, `detectDrumCommand()` |
+| Pictures and videos under some answers: photos of real drums and a map of Kelantan from Wikimedia Commons (credited with author and licence), and YouTube videos from JKKN, PUSAKA and UMK. Try "how do you look?", "where are you from?", "how are you played?" or "how is it made?". Videos play inside the chat when Rubi is served over http; opened from a file, they open on YouTube | `media` in `knowledge.js`, `renderMedia()` |
 | Speech with a mute toggle; Rubi bounces when she starts talking and bobs until she finishes | §7 Speech in `bot.js` |
 | Follow-up suggestions from each topic's `related` field | `suggestionText()`, `replyMore()` ("tell me more") |
 | try/catch around audio and speech, with messages when unsupported | `playDrum()`, `playSynth()`, `speak()`, `initSpeech()` |
