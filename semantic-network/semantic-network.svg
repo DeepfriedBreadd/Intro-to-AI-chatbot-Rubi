@@ -1,195 +1,205 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1663 1689" width="1663" height="1689" font-family="Arial, Helvetica, sans-serif">
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
-<rect width="1663" height="1689" fill="#fff"/>
-<text x="831.5" y="40" text-anchor="middle" font-size="28" font-weight="700" fill="#000">Semantic network: Rubi, the rebana ubi expert system</text>
-<line x1="914.4" y1="860.0" x2="914.4" y2="669.0" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="914.4" y1="538.0" x2="914.4" y2="439.0" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="914.4" y1="308.0" x2="914.4" y2="209.0" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="984.9" y1="896.1" x2="1179.6" y2="755.4" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="1285.8" y1="678.7" x2="1366.0" y2="620.7" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="956.6" y1="870.9" x2="1056.7" y2="690.4" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="872.1" y1="870.9" x2="772.0" y2="690.4" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="830.2" y1="925.1" x2="570.2" y2="857.3" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="936.6" y1="1031.1" x2="986.6" y2="1219.7" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="998.5" y1="925.1" x2="1258.5" y2="857.3" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="1001.1" y1="954.3" x2="1275.2" y2="977.4" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="993.3" y1="983.6" x2="1226.0" y2="1091.3" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="972.8" y1="1011.5" x2="1122.1" y2="1176.4" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="1385.2" y1="824.2" x2="1481.0" y2="799.3" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="1405.8" y1="988.4" x2="1504.4" y2="996.8" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="1344.8" y1="1146.4" x2="1434.7" y2="1188.0" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="1223.0" y1="1257.3" x2="1320.5" y2="1311.9" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="843.8" y1="896.1" x2="649.1" y2="755.4" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="335.3" y1="759.4" x2="528.7" y2="727.2" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="424.1" y1="663.2" x2="530.8" y2="696.3" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="490.9" y1="570.7" x2="555.9" y2="661.6" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="585.0" y1="652.9" x2="554.8" y2="459.2" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="483.4" y1="374.0" x2="376.7" y2="341.0" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="507.3" y1="340.9" x2="442.4" y2="250.0" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="827.7" y1="954.3" x2="553.5" y2="977.4" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="422.9" y1="988.4" x2="324.3" y2="996.8" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="835.4" y1="983.6" x2="602.8" y2="1091.3" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="483.9" y1="1146.4" x2="394.1" y2="1188.0" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="286.8" y1="1260.2" x2="205.8" y2="1337.1" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="269.6" y1="1223.1" x2="158.6" y2="1235.3" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="892.1" y1="1031.1" x2="842.1" y2="1219.7" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="808.6" y1="1346.3" x2="783.2" y2="1442.0" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="856.0" y1="1011.5" x2="706.6" y2="1176.4" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="618.7" y1="1273.6" x2="552.2" y2="1346.9" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="464.3" y1="1444.0" x2="397.8" y2="1517.4" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<line x1="1192.7" y1="1284.8" x2="1237.3" y2="1387.2" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>
-<circle cx="914.4" cy="947.0" r="85.0" fill="#fff" stroke="#000" stroke-width="3"/>
-<text x="914.4" y="954.7" text-anchor="middle" font-size="22" font-weight="700" fill="#000">Rebana Ubi</text>
-<circle cx="914.4" cy="602.0" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="914.4" y="598.6" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Rebana</text>
-<text x="914.4" y="615.9" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Family</text>
-<circle cx="914.4" cy="372.0" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="914.4" y="377.2" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Membranophone</text>
-<circle cx="914.4" cy="142.0" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="914.4" y="147.2" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Instrument</text>
-<circle cx="1089.3" cy="631.8" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="1089.3" y="628.5" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Arab</text>
-<text x="1089.3" y="645.7" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Traders</text>
-<circle cx="1233.9" cy="716.1" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="1233.9" y="721.4" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Kelantan</text>
-<circle cx="1420.4" cy="581.5" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="1420.4" y="586.7" text-anchor="middle" font-size="15" font-weight="400" fill="#000">East Coast</text>
-<circle cx="1323.3" cy="840.4" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="1323.3" y="845.6" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Drum Face</text>
-<circle cx="1545.9" cy="782.4" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="1545.9" y="779.0" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Buffalo</text>
-<text x="1545.9" y="796.2" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Hide</text>
-<circle cx="1342.0" cy="983.1" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="1342.0" y="988.3" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Body</text>
-<circle cx="1571.2" cy="1002.4" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="1571.2" y="1007.6" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Merbau Wood</text>
-<circle cx="1286.7" cy="1119.5" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="1286.7" y="1124.8" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Rattan Ring</text>
-<circle cx="1495.4" cy="1216.2" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="1495.4" y="1212.8" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Manau</text>
-<text x="1495.4" y="1230.0" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Rattan</text>
-<circle cx="1167.1" cy="1226.1" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="1167.1" y="1231.4" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Wedges</text>
-<circle cx="1378.9" cy="1344.6" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="1378.9" y="1349.8" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Leban Wood</text>
-<circle cx="1264.0" cy="1448.6" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="1264.0" y="1453.9" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Tuning</text>
-<circle cx="1003.8" cy="1284.5" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="1003.8" y="1289.7" text-anchor="middle" font-size="15" font-weight="400" fill="#000">State Crest</text>
-<circle cx="825.0" cy="1284.5" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="825.0" y="1289.7" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Two Players</text>
-<circle cx="766.1" cy="1506.8" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="766.1" y="1512.0" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Beater</text>
-<circle cx="661.6" cy="1226.1" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="661.6" y="1231.4" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Ensemble</text>
-<circle cx="507.2" cy="1396.6" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="507.2" y="1401.8" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Rhythms</text>
-<circle cx="352.8" cy="1567.1" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="352.8" y="1572.3" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Messages</text>
-<circle cx="542.0" cy="1119.5" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="542.0" y="1124.8" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Heritage</text>
-<circle cx="333.3" cy="1216.2" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="333.3" y="1221.4" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Preservation</text>
-<circle cx="157.1" cy="1383.2" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="157.1" y="1388.4" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Muzium Kraf</text>
-<circle cx="92.0" cy="1242.5" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="92.0" y="1239.1" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Amok</text>
-<text x="92.0" y="1256.4" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Perdana</text>
-<circle cx="486.7" cy="983.1" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="486.7" y="988.3" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Festivals</text>
-<circle cx="257.5" cy="1002.4" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="257.5" y="999.0" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Gelanggang</text>
-<text x="257.5" y="1016.3" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Seni</text>
-<circle cx="505.4" cy="840.4" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="505.4" y="845.6" text-anchor="middle" font-size="15" font-weight="400" fill="#000">1 Metre</text>
-<circle cx="594.8" cy="716.1" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="594.8" y="712.8" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Adiguru</text>
-<text x="594.8" y="730.0" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Kraf</text>
-<circle cx="272.2" cy="769.9" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="272.2" y="775.2" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Mat Yaacob</text>
-<circle cx="363.0" cy="644.3" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="363.0" y="649.5" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Pak Mud</text>
-<circle cx="453.8" cy="518.6" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="453.8" y="523.9" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Kraftangan</text>
-<circle cx="544.5" cy="393.0" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="544.5" y="398.2" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Making</text>
-<circle cx="312.7" cy="321.1" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="312.7" y="326.4" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Four Steps</text>
-<circle cx="403.5" cy="195.5" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="403.5" y="200.7" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Mengambil</text>
-<circle cx="739.5" cy="631.8" r="62.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<text x="739.5" y="637.1" text-anchor="middle" font-size="15" font-weight="400" fill="#000">Ubi (Tuber)</text>
-<rect x="895.4" y="754.5" width="38.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="914.4" y="768.0" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">is-a</text>
-<rect x="895.4" y="478.5" width="38.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="914.4" y="492.0" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">is-a</text>
-<rect x="895.4" y="248.5" width="38.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="914.4" y="262.0" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">is-a</text>
-<rect x="1024.7" y="815.7" width="115.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="1082.2" y="829.2" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">originates-from</text>
-<rect x="1285.9" y="639.7" width="80.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="1325.9" y="653.2" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">located-in</text>
-<rect x="966.7" y="770.7" width="80.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="1006.7" y="784.2" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">brought-by</text>
-<rect x="789.1" y="770.7" width="66.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="822.1" y="784.2" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">has-name</text>
-<rect x="667.2" y="881.2" width="66.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="700.2" y="894.7" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">has-size</text>
-<rect x="907.6" y="1115.4" width="108.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="961.6" y="1128.9" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">decorated-with</text>
-<rect x="1095.5" y="881.2" width="66.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="1128.5" y="894.7" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">has-part</text>
-<rect x="1105.1" y="955.9" width="66.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="1138.1" y="969.4" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">has-part</text>
-<rect x="1076.6" y="1027.5" width="66.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="1109.6" y="1041.0" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">has-part</text>
-<rect x="1014.4" y="1084.0" width="66.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="1047.4" y="1097.5" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">has-part</text>
-<rect x="1403.6" y="801.8" width="59.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="1433.1" y="815.3" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">made-of</text>
-<rect x="1425.6" y="982.6" width="59.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="1455.1" y="996.1" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">made-of</text>
-<rect x="1360.2" y="1157.2" width="59.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="1389.7" y="1170.7" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">made-of</text>
-<rect x="1242.2" y="1274.6" width="59.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="1271.7" y="1288.1" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">made-of</text>
-<rect x="717.0" y="815.7" width="59.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="746.5" y="829.2" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">made-by</text>
-<rect x="413.0" y="733.3" width="38.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="432.0" y="746.8" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">is-a</text>
-<rect x="458.5" y="669.8" width="38.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="477.5" y="683.3" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">is-a</text>
-<rect x="490.4" y="606.2" width="66.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="523.4" y="619.7" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">appoints</text>
-<rect x="536.9" y="546.1" width="66.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="569.9" y="559.6" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">performs</text>
-<rect x="393.5" y="347.5" width="73.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="430.0" y="361.0" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">has-steps</text>
-<rect x="441.9" y="285.5" width="66.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="474.9" y="299.0" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">includes</text>
-<rect x="654.1" y="955.9" width="73.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="690.6" y="969.4" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">played-at</text>
-<rect x="344.1" y="982.6" width="59.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="373.6" y="996.1" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">held-at</text>
-<rect x="682.6" y="1027.5" width="73.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="719.1" y="1041.0" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">symbol-of</text>
-<rect x="392.0" y="1157.2" width="94.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="439.0" y="1170.7" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">preserved-by</text>
-<rect x="213.3" y="1288.6" width="66.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="246.3" y="1302.1" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">includes</text>
-<rect x="167.1" y="1219.2" width="94.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="214.1" y="1232.7" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">supported-by</text>
-<rect x="830.6" y="1115.4" width="73.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="867.1" y="1128.9" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">played-by</text>
-<rect x="748.9" y="1384.2" width="94.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="795.9" y="1397.7" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">strikes-with</text>
-<rect x="744.8" y="1084.0" width="73.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="781.3" y="1097.5" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">played-in</text>
-<rect x="552.4" y="1300.2" width="66.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="585.4" y="1313.7" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">produces</text>
-<rect x="401.5" y="1470.7" width="59.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="431.0" y="1484.2" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">carried</text>
-<rect x="1182.0" y="1326.0" width="66.0" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>
-<text x="1215.0" y="1339.5" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">used-for</text>
-<text x="20" y="1675" font-size="12" fill="#000">Sources: Siti Hajar Abdul Halim (2024); PUSAKA (n.d.); Kraftangan Malaysia (n.d.a, n.d.b, n.d.c); Akhi Sahrul (n.d.); Dewan Bahasa dan Pustaka (n.d.); Jabatan Kebudayaan dan Kesenian Negara (2024).</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1478 1892" width="1478" height="1892" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="1478" height="1892" fill="#fff"/>
+<line x1="773.0" y1="934.0" x2="773.0" y2="716.9" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="773.0" y1="619.1" x2="773.0" y2="467.9" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="773.0" y1="400.0" x2="773.0" y2="246.9" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="815.9" y1="937.1" x2="1180.7" y2="581.4" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1239.8" y1="519.2" x2="1347.7" y2="395.4" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="803.7" y1="935.6" x2="976.1" y2="692.4" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="742.2" y1="935.6" x2="569.9" y2="692.4" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="683.2" y1="948.4" x2="412.7" y2="856.3" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="787.9" y1="1023.5" x2="906.9" y2="1379.4" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="837.7" y1="941.1" x2="1127.9" y2="771.3" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="897.4" y1="979.0" x2="1149.8" y2="979.0" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="836.4" y1="1017.1" x2="1120.6" y2="1188.0" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="805.2" y1="1022.1" x2="1098.8" y2="1414.7" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1217.4" y1="721.3" x2="1334.6" y2="659.0" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1244.6" y1="997.9" x2="1345.5" y2="1043.8" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1228.0" y1="1245.5" x2="1336.1" y2="1296.6" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1167.7" y1="1470.7" x2="1292.2" y2="1537.0" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="730.1" y1="937.1" x2="375.1" y2="591.0" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="182.7" y1="693.9" x2="290.4" y2="590.8" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="166.6" y1="534.5" x2="258.7" y2="543.1" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="178.5" y1="360.4" x2="297.4" y2="506.2" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="358.4" y1="505.1" x2="454.1" y2="336.3" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="444.6" y1="273.5" x2="310.5" y2="134.0" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="478.0" y1="270.1" x2="507.6" y2="77.8" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="662.5" y1="999.2" x2="463.2" y2="1035.7" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="322.9" y1="1027.0" x2="209.6" y2="982.8" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="707.7" y1="1016.7" x2="370.6" y2="1211.4" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="312.6" y1="1271.6" x2="263.9" y2="1425.3" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="259.8" y1="1492.8" x2="312.7" y2="1748.6" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="229.2" y1="1491.8" x2="116.2" y2="1642.9" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="767.0" y1="1023.9" x2="719.5" y2="1384.3" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="713.0" y1="1481.9" x2="713.0" y2="1659.0" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="738.7" y1="1021.9" x2="509.0" y2="1310.3" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="485.5" y1="1375.9" x2="500.3" y2="1568.0" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="503.0" y1="1635.9" x2="503.0" y2="1815.0" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1124.1" y1="1479.9" x2="1131.8" y2="1711.0" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>
+<ellipse cx="773.0" cy="979.0" rx="122.4" ry="43.0" fill="#fff" stroke="#000" stroke-width="4"/>
+<text x="773.0" y="990.5" text-anchor="middle" font-size="33" font-weight="700" fill="#000">Rebana Ubi</text>
+<ellipse cx="773.0" cy="667.0" rx="63.7" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="773.0" y="661.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Rebana</text>
+<text x="773.0" y="691.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Family</text>
+<ellipse cx="773.0" cy="433.0" rx="114.6" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="773.0" y="442.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Membranophone</text>
+<ellipse cx="773.0" cy="212.0" rx="92.8" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="773.0" y="221.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Instrument</text>
+<ellipse cx="538.0" cy="647.5" rx="71.0" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="538.0" y="641.6" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Ubi</text>
+<text x="538.0" y="671.5" text-anchor="middle" font-size="26" font-weight="400" fill="#000">(Tuber)</text>
+<ellipse cx="1008.0" cy="647.5" rx="71.0" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="1008.0" y="641.6" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Arab</text>
+<text x="1008.0" y="671.5" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Traders</text>
+<ellipse cx="333.0" cy="550.0" rx="71.0" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="333.0" y="544.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Adiguru</text>
+<text x="333.0" y="574.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Kraf</text>
+<ellipse cx="143.0" cy="732.0" rx="63.7" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="143.0" y="726.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Mat</text>
+<text x="143.0" y="756.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Yaacob</text>
+<ellipse cx="123.0" cy="530.5" rx="41.8" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="123.0" y="524.6" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Pak</text>
+<text x="123.0" y="554.5" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Mud</text>
+<ellipse cx="153.0" cy="329.0" rx="92.8" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="153.0" y="338.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Kraftangan</text>
+<ellipse cx="473.0" cy="303.0" rx="63.7" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="473.0" y="312.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Making</text>
+<ellipse cx="273.0" cy="95.0" rx="56.4" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="273.0" y="89.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Four</text>
+<text x="273.0" y="119.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Steps</text>
+<ellipse cx="513.0" cy="43.0" rx="85.5" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="513.0" y="52.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Mengambil</text>
+<ellipse cx="1213.0" cy="550.0" rx="78.2" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="1213.0" y="559.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Kelantan</text>
+<ellipse cx="1383.0" cy="355.0" rx="56.4" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="1383.0" y="349.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">East</text>
+<text x="1383.0" y="379.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Coast</text>
+<ellipse cx="1173.0" cy="745.0" rx="49.1" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="1173.0" y="739.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Drum</text>
+<text x="1173.0" y="769.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Face</text>
+<ellipse cx="1393.0" cy="628.0" rx="71.0" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="1393.0" y="622.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Buffalo</text>
+<text x="1393.0" y="652.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Hide</text>
+<ellipse cx="1203.0" cy="979.0" rx="49.1" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="1203.0" y="988.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Body</text>
+<ellipse cx="1403.0" cy="1070.0" rx="63.7" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="1403.0" y="1064.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Merbau</text>
+<text x="1403.0" y="1094.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Wood</text>
+<ellipse cx="1173.0" cy="1219.5" rx="63.7" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="1173.0" y="1213.6" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Rattan</text>
+<text x="1173.0" y="1243.5" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Ring</text>
+<ellipse cx="1393.0" cy="1323.5" rx="63.7" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="1393.0" y="1317.6" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Manau</text>
+<text x="1393.0" y="1347.5" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Rattan</text>
+<ellipse cx="1123.0" cy="1447.0" rx="63.7" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="1123.0" y="1456.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Wedges</text>
+<ellipse cx="1343.0" cy="1564.0" rx="56.4" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="1343.0" y="1558.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Leban</text>
+<text x="1343.0" y="1588.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Wood</text>
+<ellipse cx="1133.0" cy="1746.0" rx="63.7" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="1133.0" y="1755.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Tuning</text>
+<ellipse cx="923.0" cy="1427.5" rx="56.4" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="923.0" y="1421.6" text-anchor="middle" font-size="26" font-weight="400" fill="#000">State</text>
+<text x="923.0" y="1451.5" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Crest</text>
+<ellipse cx="713.0" cy="1434.0" rx="71.0" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="713.0" y="1428.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Two</text>
+<text x="713.0" y="1458.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Players</text>
+<ellipse cx="713.0" cy="1694.0" rx="63.7" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="713.0" y="1703.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Beater</text>
+<ellipse cx="483.0" cy="1343.0" rx="78.2" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="483.0" y="1352.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Ensemble</text>
+<ellipse cx="503.0" cy="1603.0" rx="71.0" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="503.0" y="1612.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Rhythms</text>
+<ellipse cx="503.0" cy="1850.0" rx="78.2" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="503.0" y="1859.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Messages</text>
+<ellipse cx="353.0" cy="836.0" rx="71.0" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="353.0" y="845.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">1 Metre</text>
+<ellipse cx="383.0" cy="1050.5" rx="85.5" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="383.0" y="1059.5" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Festivals</text>
+<ellipse cx="133.0" cy="953.0" rx="92.8" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="133.0" y="947.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Gelanggang</text>
+<text x="133.0" y="977.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Seni</text>
+<ellipse cx="323.0" cy="1239.0" rx="78.2" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="323.0" y="1248.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Heritage</text>
+<ellipse cx="253.0" cy="1460.0" rx="107.4" ry="30.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="253.0" y="1469.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Preservation</text>
+<ellipse cx="83.0" cy="1687.5" rx="71.0" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="83.0" y="1681.6" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Amok</text>
+<text x="83.0" y="1711.5" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Perdana</text>
+<ellipse cx="323.0" cy="1798.0" rx="63.7" ry="45.9" fill="#fff" stroke="#000" stroke-width="2.4"/>
+<text x="323.0" y="1792.1" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Muzium</text>
+<text x="323.0" y="1822.0" text-anchor="middle" font-size="26" font-weight="400" fill="#000">Kraf</text>
+<rect x="745.0" y="810.4" width="56.0" height="30.0" fill="#fff"/>
+<text x="773.0" y="833.1" text-anchor="middle" font-size="22" font-style="italic" fill="#000">is-a</text>
+<rect x="745.0" y="528.5" width="56.0" height="30.0" fill="#fff"/>
+<text x="773.0" y="551.2" text-anchor="middle" font-size="22" font-style="italic" fill="#000">is-a</text>
+<rect x="745.0" y="308.5" width="56.0" height="30.0" fill="#fff"/>
+<text x="773.0" y="331.2" text-anchor="middle" font-size="22" font-style="italic" fill="#000">is-a</text>
+<rect x="909.8" y="744.3" width="177.0" height="30.0" fill="#fff"/>
+<text x="998.3" y="767.0" text-anchor="middle" font-size="22" font-style="italic" fill="#000">originates-from</text>
+<rect x="1232.7" y="442.3" width="122.0" height="30.0" fill="#fff"/>
+<text x="1293.7" y="465.0" text-anchor="middle" font-size="22" font-style="italic" fill="#000">located-in</text>
+<rect x="828.9" y="799.0" width="122.0" height="30.0" fill="#fff"/>
+<text x="889.9" y="821.7" text-anchor="middle" font-size="22" font-style="italic" fill="#000">brought-by</text>
+<rect x="606.0" y="799.0" width="100.0" height="30.0" fill="#fff"/>
+<text x="656.0" y="821.7" text-anchor="middle" font-size="22" font-style="italic" fill="#000">has-name</text>
+<rect x="497.9" y="887.3" width="100.0" height="30.0" fill="#fff"/>
+<text x="547.9" y="910.0" text-anchor="middle" font-size="22" font-style="italic" fill="#000">has-size</text>
+<rect x="785.8" y="1250.5" width="166.0" height="30.0" fill="#fff"/>
+<text x="868.8" y="1273.2" text-anchor="middle" font-size="22" font-style="italic" fill="#000">decorated-with</text>
+<rect x="932.8" y="841.2" width="100.0" height="30.0" fill="#fff"/>
+<text x="982.8" y="863.9" text-anchor="middle" font-size="22" font-style="italic" fill="#000">has-part</text>
+<rect x="973.6" y="964.0" width="100.0" height="30.0" fill="#fff"/>
+<text x="1023.6" y="986.7" text-anchor="middle" font-size="22" font-style="italic" fill="#000">has-part</text>
+<rect x="928.5" y="1087.5" width="100.0" height="30.0" fill="#fff"/>
+<text x="978.5" y="1110.2" text-anchor="middle" font-size="22" font-style="italic" fill="#000">has-part</text>
+<rect x="902.0" y="1203.4" width="100.0" height="30.0" fill="#fff"/>
+<text x="952.0" y="1226.1" text-anchor="middle" font-size="22" font-style="italic" fill="#000">has-part</text>
+<rect x="1231.5" y="675.1" width="89.0" height="30.0" fill="#fff"/>
+<text x="1276.0" y="697.8" text-anchor="middle" font-size="22" font-style="italic" fill="#000">made-of</text>
+<rect x="1250.5" y="1005.8" width="89.0" height="30.0" fill="#fff"/>
+<text x="1295.0" y="1028.5" text-anchor="middle" font-size="22" font-style="italic" fill="#000">made-of</text>
+<rect x="1237.6" y="1256.0" width="89.0" height="30.0" fill="#fff"/>
+<text x="1282.1" y="1278.7" text-anchor="middle" font-size="22" font-style="italic" fill="#000">made-of</text>
+<rect x="1185.5" y="1488.8" width="89.0" height="30.0" fill="#fff"/>
+<text x="1230.0" y="1511.5" text-anchor="middle" font-size="22" font-style="italic" fill="#000">made-of</text>
+<rect x="508.1" y="749.1" width="89.0" height="30.0" fill="#fff"/>
+<text x="552.6" y="771.8" text-anchor="middle" font-size="22" font-style="italic" fill="#000">made-by</text>
+<rect x="208.5" y="627.3" width="56.0" height="30.0" fill="#fff"/>
+<text x="236.5" y="650.0" text-anchor="middle" font-size="22" font-style="italic" fill="#000">is-a</text>
+<rect x="184.7" y="523.8" width="56.0" height="30.0" fill="#fff"/>
+<text x="212.7" y="546.5" text-anchor="middle" font-size="22" font-style="italic" fill="#000">is-a</text>
+<rect x="188.0" y="418.3" width="100.0" height="30.0" fill="#fff"/>
+<text x="238.0" y="441.0" text-anchor="middle" font-size="22" font-style="italic" fill="#000">appoints</text>
+<rect x="356.2" y="405.7" width="100.0" height="30.0" fill="#fff"/>
+<text x="406.2" y="428.4" text-anchor="middle" font-size="22" font-style="italic" fill="#000">performs</text>
+<rect x="322.1" y="188.7" width="111.0" height="30.0" fill="#fff"/>
+<text x="377.6" y="211.4" text-anchor="middle" font-size="22" font-style="italic" fill="#000">has-steps</text>
+<rect x="442.8" y="159.0" width="100.0" height="30.0" fill="#fff"/>
+<text x="492.8" y="181.7" text-anchor="middle" font-size="22" font-style="italic" fill="#000">includes</text>
+<rect x="507.3" y="1002.5" width="111.0" height="30.0" fill="#fff"/>
+<text x="562.8" y="1025.2" text-anchor="middle" font-size="22" font-style="italic" fill="#000">played-at</text>
+<rect x="221.7" y="989.9" width="89.0" height="30.0" fill="#fff"/>
+<text x="266.2" y="1012.6" text-anchor="middle" font-size="22" font-style="italic" fill="#000">held-at</text>
+<rect x="483.6" y="1099.0" width="111.0" height="30.0" fill="#fff"/>
+<text x="539.1" y="1121.7" text-anchor="middle" font-size="22" font-style="italic" fill="#000">symbol-of</text>
+<rect x="216.3" y="1333.4" width="144.0" height="30.0" fill="#fff"/>
+<text x="288.3" y="1356.1" text-anchor="middle" font-size="22" font-style="italic" fill="#000">preserved-by</text>
+<rect x="236.3" y="1605.7" width="100.0" height="30.0" fill="#fff"/>
+<text x="286.3" y="1628.4" text-anchor="middle" font-size="22" font-style="italic" fill="#000">includes</text>
+<rect x="100.7" y="1552.4" width="144.0" height="30.0" fill="#fff"/>
+<text x="172.7" y="1575.1" text-anchor="middle" font-size="22" font-style="italic" fill="#000">supported-by</text>
+<rect x="691.6" y="1160.2" width="111.0" height="30.0" fill="#fff"/>
+<text x="747.1" y="1182.9" text-anchor="middle" font-size="22" font-style="italic" fill="#000">played-by</text>
+<rect x="641.0" y="1555.4" width="144.0" height="30.0" fill="#fff"/>
+<text x="713.0" y="1578.1" text-anchor="middle" font-size="22" font-style="italic" fill="#000">strikes-with</text>
+<rect x="568.4" y="1151.1" width="111.0" height="30.0" fill="#fff"/>
+<text x="623.9" y="1173.8" text-anchor="middle" font-size="22" font-style="italic" fill="#000">played-in</text>
+<rect x="442.9" y="1457.0" width="100.0" height="30.0" fill="#fff"/>
+<text x="492.9" y="1479.7" text-anchor="middle" font-size="22" font-style="italic" fill="#000">produces</text>
+<rect x="458.5" y="1710.5" width="89.0" height="30.0" fill="#fff"/>
+<text x="503.0" y="1733.2" text-anchor="middle" font-size="22" font-style="italic" fill="#000">carried</text>
+<rect x="1077.9" y="1580.5" width="100.0" height="30.0" fill="#fff"/>
+<text x="1127.9" y="1603.2" text-anchor="middle" font-size="22" font-style="italic" fill="#000">used-for</text>
 </svg>

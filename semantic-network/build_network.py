@@ -1,4 +1,4 @@
-"""Draws the Rubi semantic network: every concept is a circle with one or two key words.
+"""Draws the Rubi semantic network: every concept is a bubble with one or two key words.
 
 Run:  python build_network.py            ->  semantic-network.svg, semantic-network.png
                                              rebana-ubi-semantic-network.drawio (editable in draw.io)
@@ -88,12 +88,15 @@ if "--related" in sys.argv:
 # Rebana Ubi in the middle. Its 15 direct links sit evenly on an ellipse around it
 # (clockwise from the top), ordered so that the branches with many children have
 # leaf neighbours. Children sit further out along the same direction.
+# The drawing is taller than wide so that it fills a portrait A4 page, and the text is
+# large enough to read when the picture is shrunk to the page width.
 ORDER = ["reb", "arab", "kel", "face", "body", "ring", "wedge", "deco",
          "players", "ens", "heritage", "fest", "size", "adiguru", "name"]
-D, D_CENTRE = 124, 170          # circle diameters
-RX, RY = 430, 345               # ellipse for the first ring
-STEP = 230                      # distance from a node to its children
-SPREAD = 155                    # sideways gap between siblings
+NODE_FS, CENTRE_FS, EDGE_FS = 26, 33, 22   # font sizes (px)
+RX, RY = 400, 560               # ellipse for the first ring
+STEP = 250                      # distance from a node to its children
+SPREAD = 205                    # sideways gap between siblings
+CHAR = 0.56                     # average Arial character width, as a share of the font size
 
 children = {}
 for a, b, _ in EDGES:
@@ -116,92 +119,143 @@ def place_children(node, ux, uy):
 for i, n in enumerate(ORDER):
     a = math.radians(-90 + i * 360 / len(ORDER))
     POS[n] = (RX * math.cos(a), RY * math.sin(a))
-    d = math.hypot(*POS[n])
-    place_children(n, POS[n][0] / d, POS[n][1] / d)
+    d = math.hypot(POS[n][0] / RX, POS[n][1] / RY)
+    ux, uy = POS[n][0] / RX ** 2, POS[n][1] / RY ** 2     # outward normal of the ellipse
+    m = math.hypot(ux, uy)
+    place_children(n, ux / m, uy / m)
 
-# Hand nudges after checking the drawing (x, y in pixels)
-NUDGE = {}
-for k, (dx, dy) in NUDGE.items():
-    POS[k] = (POS[k][0] + dx, POS[k][1] + dy)
-
-MARGIN = 30
-xs = [p[0] for p in POS.values()]; ys = [p[1] for p in POS.values()]
-OX, OY = -min(xs) + D / 2 + MARGIN, -min(ys) + D / 2 + MARGIN + 50
-W = int(max(xs) - min(xs) + D + 2 * MARGIN)
-H = int(max(ys) - min(ys) + D + 2 * MARGIN + 50 + 30)
-P = {k: (x + OX, y + OY) for k, (x, y) in POS.items()}
-
-
-def diam(n):
-    return D_CENTRE if n == "C" else D
-
-
-def check():
-    """Report circles that overlap or sit too close, and arrows that pass through a circle."""
-    problems = []
-    ids = list(P)
-    for i, a in enumerate(ids):
-        for b in ids[i + 1:]:
-            dist = math.dist(P[a], P[b])
-            if dist < (diam(a) + diam(b)) / 2 + 18:
-                problems.append(f"close: {a}-{b} {dist:.0f}")
-    for a, b, _ in EDGES:
-        (x1, y1), (x2, y2) = P[a], P[b]
-        for n in P:
-            if n in (a, b):
-                continue
-            px, py = P[n]
-            t = max(0, min(1, ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / ((x2 - x1) ** 2 + (y2 - y1) ** 2)))
-            if math.dist((px, py), (x1 + t * (x2 - x1), y1 + t * (y2 - y1))) < diam(n) / 2 + 4:
-                problems.append(f"arrow {a}->{b} crosses {n}")
-    return problems
-
-
-# ---------------------------------------------------------------- drawing
-FONT = "Arial, Helvetica, sans-serif"
-TITLE = "Semantic network: Rubi, the rebana ubi expert system"
+# Hand placement (x, y in pixels, Rebana Ubi at 0, 0), which replaces the ellipse layout
+# above so the drawing stays narrow enough for its words to be read on an A4 page.
+MANUAL = {
+    "C": (0, 0),
+    "reb": (0, -240), "mem": (0, -420), "inst": (0, -590),
+    "name": (-235, -255), "arab": (235, -255),
+    "adiguru": (-440, -330), "mat": (-630, -190), "mud": (-650, -345), "kraft": (-620, -500),
+    "process": (-300, -520), "steps": (-500, -680), "meng": (-260, -720),
+    "kel": (440, -330), "east": (610, -480),
+    "face": (400, -180), "hide": (620, -270),
+    "body": (430, 0), "merbau": (630, 70),
+    "ring": (400, 185), "rattan": (620, 265),
+    "wedge": (350, 360), "leban": (570, 450), "tune": (360, 590),
+    "deco": (150, 345), "players": (-60, 350), "hands": (-60, 550),
+    "ens": (-290, 280), "rhythm": (-270, 480), "msg": (-270, 670),
+    "size": (-420, -110), "fest": (-390, 55), "gel": (-640, -20),
+    "heritage": (-450, 200), "pres": (-520, 370), "groups": (-690, 545), "museum": (-450, 630),
+}
+SCALE_Y = 1.3
+POS = {k: (x, y * SCALE_Y) for k, (x, y) in MANUAL.items()}
 
 
 def text_lines(label):
-    words = label.split(" ")
-    return [label] if len(label) <= 11 else words
+    """One key word per line keeps the bubbles narrow. The centre stays on one line."""
+    return [label] if label in (LABELS["C"], LABELS["size"]) else label.split(" ")
+
+
+def fs(n):
+    return CENTRE_FS if n == "C" else NODE_FS
+
+
+def radii(n):
+    """Half width and half height of the bubble around a node's words."""
+    lines = text_lines(LABELS[n])
+    w = max(len(l) for l in lines) * CHAR * fs(n)
+    h = len(lines) * fs(n) * 1.15
+    pad = 30 if n == "C" else 20
+    return w / 2 + pad, h / 2 + pad * 0.8
+
+
+MARGIN = 12
+R = {n: radii(n) for n in POS}
+minx = min(x - R[n][0] for n, (x, y) in POS.items()); maxx = max(x + R[n][0] for n, (x, y) in POS.items())
+miny = min(y - R[n][1] for n, (x, y) in POS.items()); maxy = max(y + R[n][1] for n, (x, y) in POS.items())
+W = int(maxx - minx + 2 * MARGIN)
+H = int(maxy - miny + 2 * MARGIN)
+P = {k: (x - minx + MARGIN, y - miny + MARGIN) for k, (x, y) in POS.items()}
+
+
+def boundary(n, ux, uy):
+    """Distance from a bubble's centre to its edge in direction (ux, uy)."""
+    rx, ry = R[n]
+    return 1 / math.sqrt((ux / rx) ** 2 + (uy / ry) ** 2)
 
 
 def edge_points(a, b):
     (x1, y1), (x2, y2) = P[a], P[b]
     d = math.dist((x1, y1), (x2, y2))
     ux, uy = (x2 - x1) / d, (y2 - y1) / d
-    ra, rb = diam(a) / 2 + 2, diam(b) / 2 + 5
+    ra, rb = boundary(a, ux, uy) + 2, boundary(b, ux, uy) + 4
     return x1 + ux * ra, y1 + uy * ra, x2 - ux * rb, y2 - uy * rb
 
 
+LABEL_T = {("C", "deco"): 0.68, ("C", "players"): 0.42}   # where along an arrow its label sits (default halfway)
+
+
+def label_box(a, b, rel):
+    x1, y1, x2, y2 = edge_points(a, b)
+    t = LABEL_T.get((a, b), 0.5)
+    lx, ly = x1 + (x2 - x1) * t, y1 + (y2 - y1) * t
+    w = len(rel) * 0.5 * EDGE_FS + 12
+    return lx, ly, w, EDGE_FS + 8
+
+
+def check():
+    """Report bubbles that overlap, arrows that pass through a bubble, and labels that touch a bubble or each other."""
+    problems = []
+    inside = lambda n, x, y, grow=0: ((x - P[n][0]) / (R[n][0] + grow)) ** 2 + ((y - P[n][1]) / (R[n][1] + grow)) ** 2 < 1
+    ids = list(P)
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            (xa, ya), (xb, yb) = P[a], P[b]
+            if abs(xa - xb) < R[a][0] + R[b][0] + 14 and abs(ya - yb) < R[a][1] + R[b][1] + 14:
+                problems.append(f"close: {a}-{b}")
+    boxes = []
+    for a, b, rel in EDGES:
+        x1, y1, x2, y2 = edge_points(a, b)
+        if math.dist((x1, y1), (x2, y2)) < 40:
+            problems.append(f"short arrow {a}->{b}")
+        for n in P:
+            if n in (a, b):
+                continue
+            if any(inside(n, x1 + (x2 - x1) * t / 40, y1 + (y2 - y1) * t / 40, 4) for t in range(41)):
+                problems.append(f"arrow {a}->{b} crosses {n}")
+        lx, ly, w, h = label_box(a, b, rel)
+        if math.dist((x1, y1), (x2, y2)) < w + 16:
+            problems.append(f"label longer than arrow {a}->{b}")
+        for n in P:
+            if any(inside(n, lx + dx * w / 2, ly + dy * h / 2, 2) for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                problems.append(f"label {rel} ({a}->{b}) touches {n}")
+        boxes.append((lx, ly, w, h, rel))
+    for i, (x1, y1, w1, h1, r1) in enumerate(boxes):
+        for x2, y2, w2, h2, r2 in boxes[i + 1:]:
+            if abs(x1 - x2) < (w1 + w2) / 2 + 4 and abs(y1 - y2) < (h1 + h2) / 2 + 2:
+                problems.append(f"labels overlap: {r1} / {r2}")
+    return problems
+
+
+# ---------------------------------------------------------------- drawing
+FONT = "Arial, Helvetica, sans-serif"
+
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">',
-       '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+       '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
        '<path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>',
-       f'<rect width="{W}" height="{H}" fill="#fff"/>',
-       f'<text x="{W/2}" y="40" text-anchor="middle" font-size="28" font-weight="700" fill="#000">{escape(TITLE)}</text>']
-labels = []
+       f'<rect width="{W}" height="{H}" fill="#fff"/>']
 for a, b, rel in EDGES:
     x1, y1, x2, y2 = edge_points(a, b)
-    out.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#000" stroke-width="1.8" marker-end="url(#arrow)"/>')
-    t = 0.5
-    labels.append((x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, rel))
+    out.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#000" stroke-width="2.4" marker-end="url(#arrow)"/>')
 for n, (x, y) in P.items():
-    r = diam(n) / 2
-    out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" stroke="#000" stroke-width="{3 if n == "C" else 1.8}"/>')
+    rx, ry = R[n]
+    out.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="#fff" stroke="#000" stroke-width="{4 if n == "C" else 2.4}"/>')
     lines = text_lines(LABELS[n])
-    size = 22 if n == "C" else 15
+    size = fs(n)
     lh = size * 1.15
     top = y - (len(lines) - 1) * lh / 2 + size * 0.35
     for i, line in enumerate(lines):
         out.append(f'<text x="{x:.1f}" y="{top + i * lh:.1f}" text-anchor="middle" font-size="{size}" '
                    f'font-weight="{700 if n == "C" else 400}" fill="#000">{escape(line)}</text>')
-for lx, ly, rel in labels:
-    w = len(rel) * 7 + 10
-    out.append(f'<rect x="{lx - w/2:.1f}" y="{ly - 10:.1f}" width="{w:.1f}" height="18" rx="4" fill="#fff" fill-opacity="0.95"/>')
-    out.append(f'<text x="{lx:.1f}" y="{ly + 3.5:.1f}" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000">{escape(rel)}</text>')
-out.append(f'<text x="20" y="{H - 14}" font-size="12" fill="#000">Sources: Siti Hajar Abdul Halim (2024); PUSAKA (n.d.); Kraftangan Malaysia (n.d.a, n.d.b, n.d.c); '
-           'Akhi Sahrul (n.d.); Dewan Bahasa dan Pustaka (n.d.); Jabatan Kebudayaan dan Kesenian Negara (2024).</text>')
+for a, b, rel in EDGES:
+    lx, ly, w, h = label_box(a, b, rel)
+    out.append(f'<rect x="{lx - w/2:.1f}" y="{ly - h/2:.1f}" width="{w:.1f}" height="{h:.1f}" fill="#fff"/>')
+    out.append(f'<text x="{lx:.1f}" y="{ly + EDGE_FS * 0.35:.1f}" text-anchor="middle" font-size="{EDGE_FS}" font-style="italic" fill="#000">{escape(rel)}</text>')
 out.append('</svg>')
 with open("semantic-network.svg", "w", encoding="utf-8") as f:
     f.write("\n".join(out))
@@ -211,26 +265,21 @@ print("wrote semantic-network.svg", W, H)
 def write_drawio(path):
     """The same network as a draw.io file: circles, straight arrows, black and white."""
     attr = lambda s: escape(s, quote=True)
-    node_style = ("ellipse;aspect=fixed;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;"
-                  "strokeWidth=1.8;fontColor=#000000;fontSize=15;")
-    centre_style = node_style.replace("strokeWidth=1.8", "strokeWidth=3").replace("fontSize=15;", "fontSize=22;fontStyle=1;")
-    edge_style = ("edgeStyle=none;html=1;endArrow=classic;endFill=1;strokeColor=#000000;strokeWidth=1.8;"
-                  "fontSize=12;fontStyle=2;fontColor=#000000;labelBackgroundColor=#FFFFFF;")
+    node_style = ("ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;"
+                  f"strokeWidth=2.4;fontColor=#000000;fontSize={NODE_FS};")
+    centre_style = node_style.replace("strokeWidth=2.4", "strokeWidth=4").replace(f"fontSize={NODE_FS};", f"fontSize={CENTRE_FS};fontStyle=1;")
+    edge_style = ("edgeStyle=none;html=1;endArrow=classic;endFill=1;strokeColor=#000000;strokeWidth=2.4;"
+                  f"fontSize={EDGE_FS};fontStyle=2;fontColor=#000000;labelBackgroundColor=#FFFFFF;")
     cells = ['<mxCell id="0"/>', '<mxCell id="1" parent="0"/>',
-             f'<mxCell id="title" value="{attr("<b>" + TITLE + "</b>")}" style="text;html=1;align=center;verticalAlign=middle;'
-             f'fontSize=26;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="{W/2 - 500:.0f}" y="15" width="1000" height="40" as="geometry"/></mxCell>']
+]
     for n, (x, y) in P.items():
-        d = diam(n)
+        rx, ry = R[n]
         value = "<br>".join(escape(l) for l in text_lines(LABELS[n]))
         cells.append(f'<mxCell id="{n}" value="{attr(value)}" style="{centre_style if n == "C" else node_style}" vertex="1" parent="1">'
-                     f'<mxGeometry x="{x - d/2:.0f}" y="{y - d/2:.0f}" width="{d}" height="{d}" as="geometry"/></mxCell>')
+                     f'<mxGeometry x="{x - rx:.0f}" y="{y - ry:.0f}" width="{2 * rx:.0f}" height="{2 * ry:.0f}" as="geometry"/></mxCell>')
     for i, (a, b, rel) in enumerate(EDGES):
         cells.append(f'<mxCell id="e{i}" value="{attr(rel)}" style="{edge_style}" edge="1" parent="1" source="{a}" target="{b}">'
                      f'<mxGeometry relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>')
-    note = ("Sources: Siti Hajar Abdul Halim (2024); PUSAKA (n.d.); Kraftangan Malaysia (n.d.a, n.d.b, n.d.c); "
-            "Akhi Sahrul (n.d.); Dewan Bahasa dan Pustaka (n.d.); Jabatan Kebudayaan dan Kesenian Negara (2024).")
-    cells.append(f'<mxCell id="sources" value="{attr(note)}" style="text;html=1;align=left;fontSize=12;fontColor=#000000;" '
-                 f'vertex="1" parent="1"><mxGeometry x="20" y="{H - 32}" width="1100" height="20" as="geometry"/></mxCell>')
     xml = (f'<mxfile host="app.diagrams.net"><diagram id="rubi-semantic-network" name="Semantic network">'
            f'<mxGraphModel dx="{W}" dy="{H}" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" '
            f'fold="1" page="1" pageScale="1" pageWidth="{W}" pageHeight="{H}" background="#FFFFFF" math="0" shadow="0">'
@@ -244,7 +293,7 @@ write_drawio("rebana-ubi-semantic-network.drawio")
 
 edge = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 if os.path.exists(edge):
-    subprocess.run([edge, "--headless", "--disable-gpu", "--force-device-scale-factor=2", f"--window-size={W},{H}",
+    subprocess.run([edge, "--headless", "--disable-gpu", "--force-device-scale-factor=2.5", f"--window-size={W},{H}",
                     "--hide-scrollbars", "--screenshot=" + os.path.abspath("semantic-network.png"),
                     "file:///" + os.path.abspath("semantic-network.svg").replace("\\", "/")], check=True, capture_output=True)
     print("wrote semantic-network.png")

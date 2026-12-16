@@ -145,7 +145,7 @@ The UMK thesis recommends digital games and simulations to interest young people
 
 ## Referencing note
 
-As requested, borrowed code is cited in **APA 7th** at the top of `bot.js` (references R1–R7) and at each place it is used. The assignment brief and marking scheme ask for the **Harvard Name** convention for code references, so check with your lecturer which style they want before submission.
+Borrowed code is cited in the **Harvard Name** style, as the assignment cover sheet asks: the full references are at the top of `bot.js`, and each place that uses borrowed code gives the author and year.
 
 ## Known limitations (ideas for Chapter 5)
 

@@ -21,27 +21,27 @@
  *   4. NLP pipeline           9. Chat window rendering
  *   5. Message handling      10. Start-up
  *
- * References for borrowed or adapted code (APA 7th edition)
- *   [R1] Levenshtein, V. I. (1966). Binary codes capable of correcting
- *        deletions, insertions, and reversals. Soviet Physics Doklady,
- *        10(8), 707–710.
- *   [R2] Wikipedia contributors. (n.d.). Levenshtein distance. In
- *        Wikipedia. Retrieved October 29, 2026, from
- *        https://en.wikipedia.org/wiki/Levenshtein_distance
- *   [R3] MDN contributors. (n.d.). SpeechSynthesis. MDN Web Docs.
- *        Retrieved October 29, 2026, from
- *        https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
- *   [R4] MDN contributors. (n.d.). HTMLMediaElement: play() method. MDN Web
- *        Docs. Retrieved October 29, 2026, from
- *        https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play
- *   [R5] MDN contributors. (n.d.). Using the Web Audio API. MDN Web Docs.
- *        Retrieved October 29, 2026, from
- *        https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API
- *   [R6] MDN contributors. (n.d.). Navigator: userActivation property. MDN
- *        Web Docs. Retrieved October 29, 2026, from
- *        https://developer.mozilla.org/en-US/docs/Web/API/Navigator/userActivation
- *   [R7] Beaufort, F. (2017). Autoplay policy in Chrome. Chrome for
- *        Developers. https://developer.chrome.com/blog/autoplay
+ * References for borrowed or adapted code (Harvard Name style)
+ *   Beaufort, F. (2017) Autoplay policy in Chrome. Chrome for Developers.
+ *     Available at: https://developer.chrome.com/blog/autoplay
+ *     (Accessed: 29 October 2026).
+ *   Levenshtein, V.I. (1966) 'Binary codes capable of correcting deletions,
+ *     insertions, and reversals', Soviet Physics Doklady, 10(8), pp. 707-710.
+ *   MDN contributors (n.d.a) HTMLMediaElement: play() method. MDN Web Docs.
+ *     Available at: https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play
+ *     (Accessed: 29 October 2026).
+ *   MDN contributors (n.d.b) Navigator: userActivation property. MDN Web Docs.
+ *     Available at: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/userActivation
+ *     (Accessed: 29 October 2026).
+ *   MDN contributors (n.d.c) SpeechSynthesis. MDN Web Docs.
+ *     Available at: https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
+ *     (Accessed: 29 October 2026).
+ *   MDN contributors (n.d.d) Using the Web Audio API. MDN Web Docs.
+ *     Available at: https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API
+ *     (Accessed: 29 October 2026).
+ *   Wikipedia contributors (n.d.) Levenshtein distance. Wikipedia.
+ *     Available at: https://en.wikipedia.org/wiki/Levenshtein_distance
+ *     (Accessed: 29 October 2026).
  * ===================================================================== */
 
 "use strict";
@@ -162,8 +162,8 @@ function normalise(text) {
 /**
  * Levenshtein edit distance between two words: the number of single-letter
  * insertions, deletions or substitutions needed to turn one into the other.
- * Adapted from the "two matrix rows" version described in [R2], based on
- * Levenshtein (1966) [R1]. Added: an early exit once every value in the
+ * Adapted from the "two matrix rows" version described by Wikipedia contributors (n.d.), based on
+ * Levenshtein (1966). Added: an early exit once every value in the
  * current row is above `maxDistance`, because longer distances are ignored.
  */
 function levenshtein(a, b, maxDistance) {
@@ -818,7 +818,7 @@ function replySources() {
     { type: "text", text: `These are the sources my team is using, ${state.userName}:` },
     { type: "list", items: SOURCES.map(s => `[${s.id}] ${s.apa.replace(/^PLACEHOLDER \((.*)\)$/, "$1")}: ${s.url}`), speech: "" },
     anyPlaceholder
-      ? { type: "note", text: "(Full APA 7th references are still being added.)" }
+      ? { type: "note", text: "(Full references are still being added.)" }
       : { type: "text", text: "Ask me about any topic and I'll show the source for that answer." }
   ]);
 }
@@ -879,8 +879,8 @@ function replyFallback(note) {
 
 /* =====================================================================
  * 7. SPEECH — speechSynthesis with mute toggle
- *    Adapted from the examples in [R3]. Browsers may block speech until the
- *    user has clicked or pressed a key [R6][R7], so early messages are
+ *    Adapted from the examples in MDN contributors (n.d.c). Browsers may block speech until the
+ *    user has clicked or pressed a key (Beaufort, 2017; MDN contributors, n.d.b), so early messages are
  *    queued and spoken on the first interaction.
  * ===================================================================== */
 const speech = {
@@ -915,14 +915,14 @@ function initSpeech() {
     console.warn("Could not load speech voices:", err);
   }
 
-  // Before the first click/key press, Chrome refuses to speak [R6][R7]
+  // Before the first click/key press, Chrome refuses to speak (Beaufort, 2017; MDN contributors, n.d.b)
   if (navigator.userActivation && !navigator.userActivation.hasBeenActive) speech.unlocked = false;
   // A touch only counts once the finger lifts, so phones and tablets unlock on pointerup/touchend
   ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(evt =>
     document.addEventListener(evt, unlockSpeech, { passive: true }));
 }
 
-/** True while the browser treats the current event as a real user interaction [R6]. */
+/** True while the browser treats the current event as a real user interaction (MDN contributors, n.d.b). */
 function interactionActive() {
   return !navigator.userActivation || navigator.userActivation.isActive;
 }
@@ -1077,9 +1077,9 @@ function setVoiceStatus(text) {
 
 /* =====================================================================
  * 8. DRUM AUDIO — recorded samples, with a synthesised stand-in
- *    Sample playback follows the play() promise pattern in [R4].
+ *    Sample playback follows the play() promise pattern in MDN contributors (n.d.a).
  *    The stand-in drum hit is adapted from the oscillator/gain examples
- *    in [R5].
+ *    in MDN contributors (n.d.d).
  * ===================================================================== */
 let audioCtx = null;
 
