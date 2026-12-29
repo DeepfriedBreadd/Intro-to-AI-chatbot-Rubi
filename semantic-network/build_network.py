@@ -92,7 +92,7 @@ if "--related" in sys.argv:
 # large enough to read when the picture is shrunk to the page width.
 ORDER = ["reb", "arab", "kel", "face", "body", "ring", "wedge", "deco",
          "players", "ens", "heritage", "fest", "size", "adiguru", "name"]
-NODE_FS, CENTRE_FS, EDGE_FS = 26, 33, 22   # font sizes (px)
+NODE_FS, CENTRE_FS, EDGE_FS = 26, 33, 23   # font sizes (px)
 RX, RY = 400, 560               # ellipse for the first ring
 STEP = 250                      # distance from a node to its children
 SPREAD = 205                    # sideways gap between siblings
@@ -124,26 +124,22 @@ for i, n in enumerate(ORDER):
     m = math.hypot(ux, uy)
     place_children(n, ux / m, uy / m)
 
-# Hand placement (x, y in pixels, Rebana Ubi at 0, 0), which replaces the ellipse layout
-# above so the drawing stays narrow enough for its words to be read on an A4 page.
+# Placement (x, y in pixels, Rebana Ubi at 0, 0), which replaces the ellipse layout above.
+# It is packed tightly, without overlaps, so that the words in the bubbles print at about
+# 12 pt when the drawing fills the width of an A4 page.
 MANUAL = {
-    "C": (0, 0),
-    "reb": (0, -240), "mem": (0, -420), "inst": (0, -590),
-    "name": (-235, -255), "arab": (235, -255),
-    "adiguru": (-440, -330), "mat": (-630, -190), "mud": (-650, -345), "kraft": (-620, -500),
-    "process": (-300, -520), "steps": (-500, -680), "meng": (-260, -720),
-    "kel": (440, -330), "east": (610, -480),
-    "face": (400, -180), "hide": (620, -270),
-    "body": (430, 0), "merbau": (630, 70),
-    "ring": (400, 185), "rattan": (620, 265),
-    "wedge": (350, 360), "leban": (570, 450), "tune": (360, 590),
-    "deco": (150, 345), "players": (-60, 350), "hands": (-60, 550),
-    "ens": (-290, 280), "rhythm": (-270, 480), "msg": (-270, 670),
-    "size": (-420, -110), "fest": (-390, 55), "gel": (-640, -20),
-    "heritage": (-450, 200), "pres": (-520, 370), "groups": (-690, 545), "museum": (-450, 630),
+    "C": (0, 0), "inst": (50, -586), "mem": (59, -435), "reb": (12, -241),
+    "east": (256, -348), "name": (132, -312), "kel": (248, -185), "arab": (-111, -291),
+    "size": (-241, -118), "deco": (139, 290), "face": (347, -124), "body": (321, -36),
+    "ring": (261, 106), "wedge": (360, 340), "hide": (393, -314), "merbau": (401, 112),
+    "rattan": (398, 250), "leban": (397, 508), "adiguru": (-264, -297), "mat": (-402, -445),
+    "mud": (-465, -229), "kraft": (-392, -153), "process": (-236, -490), "steps": (-399, -603),
+    "meng": (-77, -380), "fest": (-337, 97), "heritage": (-316, 195), "gel": (-398, -59),
+    "pres": (-332, 355), "museum": (-203, 548), "groups": (-437, 510), "players": (-2, 347),
+    "hands": (36, 516), "ens": (-112, 172), "rhythm": (-148, 324), "msg": (-121, 476),
+    "tune": (167, 439),
 }
-SCALE_Y = 1.3
-POS = {k: (x, y * SCALE_Y) for k, (x, y) in MANUAL.items()}
+POS = {k: (float(x), float(y)) for k, (x, y) in MANUAL.items()}
 
 
 def text_lines(label):
@@ -160,8 +156,8 @@ def radii(n):
     lines = text_lines(LABELS[n])
     w = max(len(l) for l in lines) * CHAR * fs(n)
     h = len(lines) * fs(n) * 1.15
-    pad = 30 if n == "C" else 20
-    return w / 2 + pad, h / 2 + pad * 0.8
+    pad_x, pad_y = (22, 18) if n == "C" else (14, 12)
+    return w / 2 + pad_x, h / 2 + pad_y
 
 
 MARGIN = 12
@@ -187,15 +183,23 @@ def edge_points(a, b):
     return x1 + ux * ra, y1 + uy * ra, x2 - ux * rb, y2 - uy * rb
 
 
-LABEL_T = {("C", "deco"): 0.68, ("C", "players"): 0.42}   # where along an arrow its label sits (default halfway)
+LABEL_T = {   # where along an arrow its label sits (default halfway)
+    ("C", "reb"): 0.47, ("reb", "mem"): 0.46, ("mem", "inst"): 0.46, ("C", "kel"): 0.63,
+    ("kel", "east"): 0.42, ("C", "arab"): 0.63, ("C", "size"): 0.53, ("C", "deco"): 0.72,
+    ("C", "ring"): 0.44, ("C", "wedge"): 0.7, ("body", "merbau"): 0.42, ("ring", "rattan"): 0.43,
+    ("wedge", "leban"): 0.48, ("C", "adiguru"): 0.39, ("mat", "adiguru"): 0.45, ("mud", "adiguru"): 0.44,
+    ("kraft", "adiguru"): 0.42, ("adiguru", "process"): 0.52, ("process", "steps"): 0.44, ("process", "meng"): 0.43,
+    ("fest", "gel"): 0.41, ("C", "heritage"): 0.59, ("pres", "museum"): 0.65, ("C", "players"): 0.72,
+    ("C", "ens"): 0.56, ("ens", "rhythm"): 0.48, ("rhythm", "msg"): 0.44, ("wedge", "tune"): 0.45,
+}
 
 
 def label_box(a, b, rel):
     x1, y1, x2, y2 = edge_points(a, b)
     t = LABEL_T.get((a, b), 0.5)
     lx, ly = x1 + (x2 - x1) * t, y1 + (y2 - y1) * t
-    w = len(rel) * 0.5 * EDGE_FS + 12
-    return lx, ly, w, EDGE_FS + 8
+    w = len(rel) * 0.5 * EDGE_FS + 10
+    return lx, ly, w, EDGE_FS + 6
 
 
 def check():
@@ -206,7 +210,7 @@ def check():
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
             (xa, ya), (xb, yb) = P[a], P[b]
-            if abs(xa - xb) < R[a][0] + R[b][0] + 14 and abs(ya - yb) < R[a][1] + R[b][1] + 14:
+            if ((xa - xb) / (R[a][0] + R[b][0] + 10)) ** 2 + ((ya - yb) / (R[a][1] + R[b][1] + 10)) ** 2 < 1:
                 problems.append(f"close: {a}-{b}")
     boxes = []
     for a, b, rel in EDGES:
@@ -219,8 +223,11 @@ def check():
             if any(inside(n, x1 + (x2 - x1) * t / 40, y1 + (y2 - y1) * t / 40, 4) for t in range(41)):
                 problems.append(f"arrow {a}->{b} crosses {n}")
         lx, ly, w, h = label_box(a, b, rel)
-        if math.dist((x1, y1), (x2, y2)) < w + 16:
-            problems.append(f"label longer than arrow {a}->{b}")
+        length = math.dist((x1, y1), (x2, y2))
+        ux, uy = abs(x2 - x1) / length, abs(y2 - y1) / length
+        hidden = min(w / max(ux, 1e-9), h / max(uy, 1e-9))      # part of the arrow under its label
+        if length - hidden < 36:
+            problems.append(f"label hides most of arrow {a}->{b}")
         for n in P:
             if any(inside(n, lx + dx * w / 2, ly + dy * h / 2, 2) for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
                 problems.append(f"label {rel} ({a}->{b}) touches {n}")
@@ -279,7 +286,7 @@ def write_drawio(path):
                      f'<mxGeometry x="{x - rx:.0f}" y="{y - ry:.0f}" width="{2 * rx:.0f}" height="{2 * ry:.0f}" as="geometry"/></mxCell>')
     for i, (a, b, rel) in enumerate(EDGES):
         cells.append(f'<mxCell id="e{i}" value="{attr(rel)}" style="{edge_style}" edge="1" parent="1" source="{a}" target="{b}">'
-                     f'<mxGeometry relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>')
+                     f'<mxGeometry x="{2 * LABEL_T.get((a, b), 0.5) - 1:.2f}" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>')
     xml = (f'<mxfile host="app.diagrams.net"><diagram id="rubi-semantic-network" name="Semantic network">'
            f'<mxGraphModel dx="{W}" dy="{H}" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" '
            f'fold="1" page="1" pageScale="1" pageWidth="{W}" pageHeight="{H}" background="#FFFFFF" math="0" shadow="0">'
