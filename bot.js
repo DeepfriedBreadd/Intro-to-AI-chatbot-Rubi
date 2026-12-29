@@ -59,13 +59,14 @@ const WEIGHT = { keyword: 3, synonym: 2, phrase: 5, context: 1 };
 //   outer  = a higher hit (outer ring)
 //   rhythm = a few seconds of a real performance
 // `file` is a clip from a real rebana ubi performance (see DRUM_CREDIT).
+// `at` is the second in the video where the clip starts, for the credit link.
 // `synth` is a stand-in played with the Web Audio API if the file can't load:
 // { t: start time in seconds, f: pitch in Hz }. The stand-in pitches and
 // pattern are NOT real rebana ubi strokes or rhythms.
 const DRUM_SOUNDS = {
-  inner:  { file: "audio/inner.mp3",  label: "inner drum",  synth: [{ t: 0, f: 85 }] },
-  outer:  { file: "audio/outer.mp3",  label: "outer drum",  synth: [{ t: 0, f: 210 }] },
-  rhythm: { file: "audio/rhythm.mp3", label: "rhythm demo", synth: [
+  inner:  { file: "audio/inner.mp3",  label: "inner drum",  at: 37, synth: [{ t: 0, f: 85 }] },
+  outer:  { file: "audio/outer.mp3",  label: "outer drum",  at: 40, synth: [{ t: 0, f: 210 }] },
+  rhythm: { file: "audio/rhythm.mp3", label: "rhythm demo", at: 30, synth: [
     { t: 0, f: 85 }, { t: 0.3, f: 210 }, { t: 0.45, f: 210 }, { t: 0.6, f: 85 }, { t: 0.9, f: 210 }, { t: 1.2, f: 85 }
   ] }
 };
@@ -855,7 +856,7 @@ function replyDrum(kind) {
       // Credit the recording, and stay quiet so Rubi doesn't talk over the drums
       botSay([
         { type: "text", text: `Here's a real rebana ubi rhythm, ${state.userName}!`, speech: "" },
-        { type: "soundCredit" },
+        { type: "soundCredit", kind },
         { type: "suggest", text: "Curious how it's really played? Ask me about playing technique.", speech: "" }
       ]);
       return;
@@ -867,7 +868,10 @@ function replyDrum(kind) {
     } else {
       text = `Sorry ${state.userName}, I can't play sounds in this browser. You can still ask me all about the drum, though!`;
     }
-    botSay([{ type: "text", text }, { type: "suggest", text: `Curious how it's really played? Ask me about playing technique.` }]);
+    const parts = [{ type: "text", text }];
+    if (result === "sample") parts.push({ type: "soundCredit", kind });   // not read aloud
+    parts.push({ type: "suggest", text: `Curious how it's really played? Ask me about playing technique.` });
+    botSay(parts);
   });
 }
 
@@ -1160,8 +1164,8 @@ function playDrum(kind) {
         playing.then(() => {
           if (settled) return;
           settled = true;
-          if (kind === "rhythm") setPadStatus("Now playing: ", soundCredit());
-          else if (!rhythmAudio || rhythmAudio.paused) setPadStatus("");
+          // Credit the clip, but keep the rhythm's credit up while it is playing
+          if (kind === "rhythm" || !rhythmAudio || rhythmAudio.paused) setPadStatus(soundCredit(kind));
           resolve("sample");
         }).catch(useFallback);
       } else {
@@ -1219,13 +1223,18 @@ function setPadStatus(...content) {
   ui.padStatus.replaceChildren(...content);
 }
 
-/** Who recorded the drum sounds, with links to the video and its licence. */
-function soundCredit() {
-  const credit = el("span", "sound-credit", `rebana ubi by ${DRUM_CREDIT.performers}. Recording: `);
-  credit.append(externalLink(`${DRUM_CREDIT.channel} on YouTube`, DRUM_CREDIT.url));
+/**
+ * Where a drum sound comes from, with links to the video and its licence.
+ * With a `kind`, the link opens the video at the moment that clip was cut from.
+ */
+function soundCredit(kind) {
+  const intro = { inner: "Inner hit", outer: "Outer hit", rhythm: "Now playing" }[kind] || "Inner, outer and rhythm sounds";
+  const url = kind ? `${DRUM_CREDIT.url}&t=${DRUM_SOUNDS[kind].at}s` : DRUM_CREDIT.url;
+  const credit = el("span", "sound-credit", `${intro}: rebana ubi by ${DRUM_CREDIT.performers}. Recording: `);
+  credit.append(externalLink(`${DRUM_CREDIT.channel} on YouTube`, url));
   credit.append(document.createTextNode(", "));
   credit.append(externalLink(DRUM_CREDIT.license, LICENSE_URLS[DRUM_CREDIT.license]));
-  credit.append(document.createTextNode(" (shortened)"));
+  credit.append(document.createTextNode(kind === "outer" ? " (shortened, low notes reduced)" : " (shortened)"));
   return credit;
 }
 
@@ -1310,8 +1319,8 @@ function renderBotMessage(parts) {
     } else if (part.type === "media") {
       bubble.append(renderMedia(part.media, row));
     } else if (part.type === "soundCredit") {
-      const p = el("p", "note", "Now playing: ");
-      p.append(soundCredit());
+      const p = el("p", "note");
+      p.append(soundCredit(part.kind));
       bubble.append(p);
     } else if (part.type === "source") {
       // Several references are separated by " | " in knowledge.js

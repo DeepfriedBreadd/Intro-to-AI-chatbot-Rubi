@@ -129,7 +129,7 @@ A draft semantic network is in `../semantic-network/`: `rebana-ubi-semantic-netw
 - [x] `inner.mp3` (deep hit), `outer.mp3` (higher hit) and `rhythm.mp3` (7.5 seconds of a performance) are real rebana ubi sounds.
 - [ ] Listen to all three and check they sound right. Ask a player if you can.
 
-All three are cut from: Akok Channel (2021) *Takkan Hilang Kesenian Kelantan | Kg Kemunchup, Machang | Kelantan | Rebana Ubi, Kertuk, Dikir Barat*. Available at: https://www.youtube.com/watch?v=8Mlsl6y22gI (Accessed: 29 December 2026). The drummers are Seri Warisan (SERIWARIS) from Kg Kemunchup, Machang. YouTube lists the video under the Creative Commons Attribution licence ([CC BY](https://creativecommons.org/licenses/by/4.0/)), so the sound can be reused with credit. Rubi shows the credit on the drum tab and whenever the rhythm plays.
+All three are cut from: Akok Channel (2021) *Takkan Hilang Kesenian Kelantan | Kg Kemunchup, Machang | Kelantan | Rebana Ubi, Kertuk, Dikir Barat*. Available at: https://www.youtube.com/watch?v=8Mlsl6y22gI (Accessed: 29 December 2026). The drummers are Seri Warisan (SERIWARIS) from Kg Kemunchup, Machang. YouTube lists the video under the Creative Commons Attribution licence ([CC BY](https://creativecommons.org/licenses/by/4.0/)), so the sound can be reused with credit. Rubi shows the credit on the drum tab and under every drum sound (inner, outer and rhythm), with a link to that moment in the video.
 
 | File | Time in the video | Changes |
 |---|---|---|
