@@ -59,14 +59,13 @@ const WEIGHT = { keyword: 3, synonym: 2, phrase: 5, context: 1 };
 //   outer  = a higher hit (outer ring)
 //   rhythm = a few seconds of a real performance
 // `file` is a clip from a real rebana ubi performance (see DRUM_CREDIT).
-// `at` is the second in the video where the clip starts, for the credit link.
 // `synth` is a stand-in played with the Web Audio API if the file can't load:
 // { t: start time in seconds, f: pitch in Hz }. The stand-in pitches and
 // pattern are NOT real rebana ubi strokes or rhythms.
 const DRUM_SOUNDS = {
-  inner:  { file: "audio/inner.mp3",  label: "inner drum",  at: 37, synth: [{ t: 0, f: 85 }] },
-  outer:  { file: "audio/outer.mp3",  label: "outer drum",  at: 40, synth: [{ t: 0, f: 210 }] },
-  rhythm: { file: "audio/rhythm.mp3", label: "rhythm demo", at: 30, synth: [
+  inner:  { file: "audio/inner.mp3",  label: "inner drum",  synth: [{ t: 0, f: 85 }] },
+  outer:  { file: "audio/outer.mp3",  label: "outer drum",  synth: [{ t: 0, f: 210 }] },
+  rhythm: { file: "audio/rhythm.mp3", label: "rhythm demo", synth: [
     { t: 0, f: 85 }, { t: 0.3, f: 210 }, { t: 0.45, f: 210 }, { t: 0.6, f: 85 }, { t: 0.9, f: 210 }, { t: 1.2, f: 85 }
   ] }
 };
@@ -1225,13 +1224,12 @@ function setPadStatus(...content) {
 
 /**
  * Where a drum sound comes from, with links to the video and its licence.
- * With a `kind`, the link opens the video at the moment that clip was cut from.
+ * `kind` is the sound being credited; without it, the credit covers all three.
  */
 function soundCredit(kind) {
   const intro = { inner: "Inner hit", outer: "Outer hit", rhythm: "Now playing" }[kind] || "Inner, outer and rhythm sounds";
-  const url = kind ? `${DRUM_CREDIT.url}&t=${DRUM_SOUNDS[kind].at}s` : DRUM_CREDIT.url;
   const credit = el("span", "sound-credit", `${intro}: rebana ubi by ${DRUM_CREDIT.performers}. Recording: `);
-  credit.append(externalLink(`${DRUM_CREDIT.channel} on YouTube`, url));
+  credit.append(externalLink(`${DRUM_CREDIT.channel} on YouTube`, DRUM_CREDIT.url));
   credit.append(document.createTextNode(", "));
   credit.append(externalLink(DRUM_CREDIT.license, LICENSE_URLS[DRUM_CREDIT.license]));
   credit.append(document.createTextNode(kind === "outer" ? " (shortened, low notes reduced)" : " (shortened)"));
