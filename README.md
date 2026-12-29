@@ -2,7 +2,7 @@
 
 Rubi (short for **r**ebana **ubi**) is a rule-based expert system and chatbot that guides general users through the rebana ubi, the traditional Malay drum. It is built in plain HTML, CSS and JavaScript, with no frameworks, no Python and no external APIs.
 
-> **Status:** the program is complete. All 18 answers in `knowledge.js` are written from the sources in `Source Links.txt` and list their APA 7th references. Source 5 (Jurnal Arkeologi) could not be read because the site was down, and the drum recordings are still to come (see [What you must add](#what-you-must-add)).
+> **Status:** the program is complete. All 18 answers in `knowledge.js` are written from the sources in `Source Links.txt` and list their APA 7th references. Source 5 (Jurnal Arkeologi) could not be read because the site was down. See [What you must add](#what-you-must-add) for what is left.
 
 ---
 
@@ -34,7 +34,7 @@ Then open the address it prints (usually http://127.0.0.1:8080). `-c-1` turns ca
 | `knowledge.js` | Knowledge base: `SYNONYM_GROUPS`, `KNOWLEDGE_BASE` (topics) and `SOURCES` |
 | `bot.js` | Chat logic: NLP pipeline, intents, replies, speech, drum audio, rendering |
 | `assets/rubi-idle.png`, `assets/rubi-speaking.png` | Rubi's sprites with the background removed: idle, and mouth open while speaking (the team's own images; `avatar.png` is the original). `assets/rubi-face.png` is a crop of Rubi's face for the top bar |
-| `audio/` | Drum recordings go here (see `audio/PUT_AUDIO_HERE.txt`) |
+| `audio/` | Real rebana ubi sounds from a Creative Commons video (credited [below](#4-audio-audio)) |
 
 `knowledge.js` and `bot.js` are loaded with `<script>` tags, not `fetch()`, so the site works straight from `file://`.
 
@@ -126,13 +126,18 @@ A draft semantic network is in `../semantic-network/`: `rebana-ubi-semantic-netw
 
 ### 4. Audio (`audio/`)
 
-- [ ] `audio/inner.mp3` (centre hit), `audio/outer.mp3` (edge hit), `audio/rhythm.mp3` (see `audio/PUT_AUDIO_HERE.txt`)
-- [ ] Credit the recordings (yours, or licensed with a reference).
-- [ ] Optional: if your recordings use real stroke names, rename the zones. Change the labels and `data-sound` in `index.html` and the keys in `DRUM_SOUNDS` in `bot.js`.
+- [x] `inner.mp3` (deep hit), `outer.mp3` (higher hit) and `rhythm.mp3` (7.5 seconds of a performance) are real rebana ubi sounds.
+- [ ] Listen to all three and check they sound right. Ask a player if you can.
 
-The inner/outer split follows how drums generally behave (the centre sounds deeper, the edge higher). None of the sources describe rebana ubi strokes this way, so don't present it as a fact about the rebana ubi unless you find a source.
+All three are cut from: Akok Channel (2021) *Takkan Hilang Kesenian Kelantan | Kg Kemunchup, Machang | Kelantan | Rebana Ubi, Kertuk, Dikir Barat*. Available at: https://www.youtube.com/watch?v=8Mlsl6y22gI (Accessed: 29 December 2026). The drummers are Seri Warisan (SERIWARIS) from Kg Kemunchup, Machang. YouTube lists the video under the Creative Commons Attribution licence ([CC BY](https://creativecommons.org/licenses/by/4.0/)), so the sound can be reused with credit. Rubi shows the credit on the drum tab and whenever the rhythm plays.
 
-Until these files exist, Rubi plays a synthesised stand-in and says so. The stand-in rhythm is not a real rebana ubi pattern.
+| File | Time in the video | Changes |
+|---|---|---|
+| `inner.mp3` | 0:37.96 to 0:38.56 | cut, faded out |
+| `outer.mp3` | 0:40.48 to 0:40.86 | cut, faded out, low notes reduced so the higher tone is clearer |
+| `rhythm.mp3` | 0:30.90 to 0:38.40 | cut, faded out |
+
+The hits were picked by pitch, because the video doesn't show clearly where on the skin each one landed. So don't claim that `inner.mp3` is a centre stroke or `outer.mp3` an edge stroke. If a recording can't load, Rubi plays a computer-made stand-in and says so.
 
 The UMK thesis recommends digital games and simulations to interest young people in the rebana ubi. That supports the Play the drum tab, and is worth mentioning in Chapter 3.
 

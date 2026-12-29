@@ -55,11 +55,11 @@ const MIN_MATCH_SCORE = 2;               // lowest score that counts as a topic 
 const WEIGHT = { keyword: 3, synonym: 2, phrase: 5, context: 1 };
 
 // The one drum on the Drum tab, and typed drum commands.
-//   inner  = a hit on the centre of the skin (deeper stand-in tone)
-//   outer  = a hit near the edge of the skin (higher stand-in tone)
-//   rhythm = a short pattern that mixes both
-// `file` is the real recording (supplied by the team). `synth` is a stand-in
-// played with the Web Audio API when the file is missing:
+//   inner  = a deep hit (inner circle)
+//   outer  = a higher hit (outer ring)
+//   rhythm = a few seconds of a real performance
+// `file` is a clip from a real rebana ubi performance (see DRUM_CREDIT).
+// `synth` is a stand-in played with the Web Audio API if the file can't load:
 // { t: start time in seconds, f: pitch in Hz }. The stand-in pitches and
 // pattern are NOT real rebana ubi strokes or rhythms.
 const DRUM_SOUNDS = {
@@ -68,6 +68,15 @@ const DRUM_SOUNDS = {
   rhythm: { file: "audio/rhythm.mp3", label: "rhythm demo", synth: [
     { t: 0, f: 85 }, { t: 0.3, f: 210 }, { t: 0.45, f: 210 }, { t: 0.6, f: 85 }, { t: 0.9, f: 210 }, { t: 1.2, f: 85 }
   ] }
+};
+
+// All three clips are cut from one YouTube video with a Creative Commons
+// Attribution licence, which lets us reuse the sound if we give credit.
+const DRUM_CREDIT = {
+  performers: "Seri Warisan (SERIWARIS), Kg Kemunchup, Machang, Kelantan",
+  channel: "Akok Channel",
+  url: "https://www.youtube.com/watch?v=8Mlsl6y22gI",
+  license: "CC BY"
 };
 
 /* =====================================================================
@@ -842,10 +851,19 @@ function replyDrum(kind) {
   const sound = DRUM_SOUNDS[kind];
   playDrum(kind).then(result => {
     let text;
+    if (result === "sample" && kind === "rhythm") {
+      // Credit the recording, and stay quiet so Rubi doesn't talk over the drums
+      botSay([
+        { type: "text", text: `Here's a real rebana ubi rhythm, ${state.userName}!`, speech: "" },
+        { type: "soundCredit" },
+        { type: "suggest", text: "Curious how it's really played? Ask me about playing technique.", speech: "" }
+      ]);
+      return;
+    }
     if (result === "sample") {
       text = `Here's the ${sound.label}! For more, open the "Play the drum" tab, ${state.userName}.`;
     } else if (result === "synth") {
-      text = `Here's the ${sound.label}, ${state.userName}! My real recordings aren't loaded yet, so that was a synthesised stand-in.`;
+      text = `Here's the ${sound.label}, ${state.userName}! My recording couldn't load, so that was a computer-made stand-in.`;
     } else {
       text = `Sorry ${state.userName}, I can't play sounds in this browser. You can still ask me all about the drum, though!`;
     }
@@ -1076,17 +1094,18 @@ function setVoiceStatus(text) {
 }
 
 /* =====================================================================
- * 8. DRUM AUDIO — recorded samples, with a synthesised stand-in
+ * 8. DRUM AUDIO — recorded samples, with a computer-made stand-in
  *    Sample playback follows the play() promise pattern in MDN contributors (n.d.a).
  *    The stand-in drum hit is adapted from the oscillator/gain examples
  *    in MDN contributors (n.d.d).
  * ===================================================================== */
 let audioCtx = null;
+let rhythmAudio = null;                // the rhythm clip that is playing, if any
 
 /**
  * Start Web Audio from a real tap or key press. iPhone and iPad Safari keep an
  * audio context silent unless it was started from one, and the stand-in drum
- * sound only plays after the missing sample has failed to load, which is too
+ * sound only plays after the recording has failed to load, which is too
  * late to count. Once started here it stays allowed for later hits.
  */
 function primeAudio() {
@@ -1106,6 +1125,10 @@ function primeAudio() {
 function playDrum(kind) {
   const sound = DRUM_SOUNDS[kind] || DRUM_SOUNDS.inner;
   flashPad(kind);
+  if (kind === "rhythm") {
+    if (rhythmAudio) rhythmAudio.pause();   // start again instead of overlapping
+    stopSpeaking();
+  }
 
   return new Promise(resolve => {
     let settled = false;
@@ -1115,7 +1138,7 @@ function playDrum(kind) {
       console.warn(`Drum sample "${sound.file}" could not play:`, reason);
       try {
         playSynth(sound);
-        setPadStatus(`Playing a synthesised stand-in: ${sound.file} isn't available yet.`);
+        setPadStatus(`Playing a computer-made stand-in, because the recording couldn't load.`);
         resolve("synth");
       } catch (err) {
         console.warn("Web Audio fallback failed:", err);
@@ -1128,12 +1151,17 @@ function playDrum(kind) {
       if (typeof Audio === "undefined") throw new Error("HTML audio is not supported");
       const audio = new Audio(sound.file);
       audio.addEventListener("error", () => useFallback("file missing or unreadable"));
+      if (kind === "rhythm") {
+        rhythmAudio = audio;
+        audio.addEventListener("ended", () => { if (rhythmAudio === audio) setPadStatus(""); });
+      }
       const playing = audio.play();
       if (playing && typeof playing.then === "function") {
         playing.then(() => {
           if (settled) return;
           settled = true;
-          setPadStatus("");
+          if (kind === "rhythm") setPadStatus("Now playing: ", soundCredit());
+          else if (!rhythmAudio || rhythmAudio.paused) setPadStatus("");
           resolve("sample");
         }).catch(useFallback);
       } else {
@@ -1186,8 +1214,19 @@ function flashPad(kind) {
   });
 }
 
-function setPadStatus(text) {
-  ui.padStatus.textContent = text;
+/** Show a line under the drum: text, links or both. */
+function setPadStatus(...content) {
+  ui.padStatus.replaceChildren(...content);
+}
+
+/** Who recorded the drum sounds, with links to the video and its licence. */
+function soundCredit() {
+  const credit = el("span", "sound-credit", `rebana ubi by ${DRUM_CREDIT.performers}. Recording: `);
+  credit.append(externalLink(`${DRUM_CREDIT.channel} on YouTube`, DRUM_CREDIT.url));
+  credit.append(document.createTextNode(", "));
+  credit.append(externalLink(DRUM_CREDIT.license, LICENSE_URLS[DRUM_CREDIT.license]));
+  credit.append(document.createTextNode(" (shortened)"));
+  return credit;
 }
 
 /* =====================================================================
@@ -1270,6 +1309,10 @@ function renderBotMessage(parts) {
       bubble.append(p);
     } else if (part.type === "media") {
       bubble.append(renderMedia(part.media, row));
+    } else if (part.type === "soundCredit") {
+      const p = el("p", "note", "Now playing: ");
+      p.append(soundCredit());
+      bubble.append(p);
     } else if (part.type === "source") {
       // Several references are separated by " | " in knowledge.js
       const refs = String(part.text).split(" | ");
@@ -1299,8 +1342,9 @@ function renderBotMessage(parts) {
   scrollToBottom();
 }
 
-/** Licence pages for the image credits. */
+/** Licence pages for the image and sound credits. */
 const LICENSE_URLS = {
+  "CC BY": "https://creativecommons.org/licenses/by/4.0/",
   "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
   "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
   "GFDL": "https://www.gnu.org/licenses/fdl-1.3.html"
@@ -1443,6 +1487,7 @@ function bindUi() {
   ui.avatarPanel = document.getElementById("avatarPanel");
   ui.avatarImg = document.getElementById("avatarImg");
   ui.padStatus = document.getElementById("padStatus");
+  document.getElementById("drumCredit").append(soundCredit());
 
   // Bot name in the page title and headers
   document.title = `${BOT_NAME} | Rebana Ubi Guide`;

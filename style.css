@@ -378,7 +378,7 @@ a { color: var(--accent); word-break: break-all; }
 .btn-rhythm:hover { border-color: var(--wood); }
 .btn-rhythm.is-hit { border-color: var(--accent); color: var(--accent); }
 .btn-rhythm kbd { border-color: var(--border); }
-.pad-status { text-align: center; margin-top: 10px !important; }
+.pad-status { text-align: center; margin: 10px auto 0 !important; max-width: 60ch; }
 
 .drum-zone:focus-visible, .btn-rhythm:focus-visible, .btn-voice:focus-visible, .btn-send:focus-visible {
   outline: 3px solid var(--accent);
