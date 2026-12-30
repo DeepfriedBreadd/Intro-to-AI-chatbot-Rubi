@@ -16,7 +16,7 @@
  *
  * File layout
  *   1. Configuration          6. Replies (topics, menu, fallbacks)
- *   2. Word lists             7. Speech (speechSynthesis + mute)
+ *   2. Word lists             7. Speech (voice clips + mute)
  *   3. Conversation state     8. Drum audio (samples + synth fallback)
  *   4. NLP pipeline           9. Chat window rendering
  *   5. Message handling      10. Start-up
@@ -50,6 +50,7 @@
  * 1. CONFIGURATION
  * ===================================================================== */
 const BOT_NAME = "Rubi";                 // short for "rebana ubi"
+const MAX_WAITING = 6;                   // most lines kept until the first tap
 const NAME_MAX_LENGTH = 30;              // longest name we accept
 const MIN_MATCH_SCORE = 2;               // lowest score that counts as a topic match
 const WEIGHT = { keyword: 3, synonym: 2, phrase: 5, context: 1 };
@@ -391,9 +392,13 @@ function handleUserMessage(rawText) {
       state.userName = result.name;
       botSay([{ type: "text", text: oldName === result.name
         ? `I already know you as ${result.name}! What would you like to learn about the rebana ubi?`
-        : `Got it. I'll call you ${result.name} from now on instead of ${oldName}.` }]);
+        : `Got it. I'll call you ${result.name} from now on instead of ${oldName}.`,
+        speech: oldName === result.name
+          ? "I already know you by that name! What would you like to learn about the rebana ubi?"
+          : "Got it. I'll call you that from now on." }]);
     } else {
-      botSay([{ type: "text", text: result.message + ` I'll keep calling you ${state.userName} for now.` }]);
+      botSay([{ type: "text", text: result.message + ` I'll keep calling you ${state.userName} for now.`,
+        speech: [result.speech || result.message, "I'll keep your old name for now."] }]);
     }
     return;
   }
@@ -405,7 +410,8 @@ function handleUserMessage(rawText) {
   const note = correctionNote(corrections);
 
   if (/\b(what is my name|who am i|do you (know|remember) my name|remember my name|say my name)\b/.test(clean)) {
-    botSay([{ type: "text", text: `Of course! You're ${state.userName}. I never forget a friend of the drum.` }]);
+    botSay([{ type: "text", text: `Of course! You're ${state.userName}. I never forget a friend of the drum.`,
+      speech: "Of course! I never forget a friend of the drum." }]);
     return;
   }
 
@@ -454,7 +460,7 @@ function handleUserMessage(rawText) {
 
   if (/\bwhere did you (get|find) (that|this|it)\b|\bsource (for|of) (that|this)\b/.test(clean) && state.lastTopic) {
     botSay([
-      { type: "text", text: `My answer about ${state.lastTopic.topic} comes from:` },
+      { type: "text", text: `My answer about ${topicPhrase(state.lastTopic)} comes from:` },
       { type: "source", text: state.lastTopic.source }
     ]);
     return;
@@ -525,17 +531,22 @@ function handleUserMessage(rawText) {
     return;
   }
   if (/\b(thanks|thank you|terima kasih|cheers|appreciate)\b/.test(clean)) {
-    botSay([{ type: "text", text: `You're welcome, ${state.userName}! ${state.lastTopic ? suggestionText(state.lastTopic) : "Ask me anything else about the rebana ubi."}` }]);
+    botSay([{ type: "text", text: `You're welcome, ${state.userName}! ${state.lastTopic ? suggestionText(state.lastTopic) : "Ask me anything else about the rebana ubi."}`,
+      speech: ["You're welcome!", state.lastTopic ? SUGGEST_SPEECH : "Ask me anything else about the rebana ubi."] }]);
     return;
   }
   if (/\b(bye|goodbye|see you|see ya|farewell|good night|selamat tinggal|exit|quit)\b/.test(clean)) {
-    botSay([{ type: "text", text: `Goodbye, ${state.userName}! Thanks for learning about the rebana ubi with me${state.lastTopic ? `. I enjoyed our chat about ${state.lastTopic.topic.toLowerCase()}` : ""}. Come back any time!` }]);
+    botSay([{ type: "text", text: `Goodbye, ${state.userName}! Thanks for learning about the rebana ubi with me${state.lastTopic ? `. I enjoyed our chat about ${state.lastTopic.topic.toLowerCase()}` : ""}. Come back any time!`,
+      speech: "Goodbye! Thanks for learning about the rebana ubi with me. Come back any time!" }]);
     return;
   }
   if (/^(ok|okay|cool|nice|great|wow|interesting|i see|alright|awesome|got it|oh|hmm+|noted)$/.test(clean)) {
     botSay([{ type: "text", text: state.lastTopic
       ? `Glad you like it, ${state.userName}! Type "tell me more" and I'll move on to ${unvisitedRelated(state.lastTopic)[0]}, or ask me something else.`
-      : `What would you like to explore, ${state.userName}? Type "menu" to see my topics.` }]);
+      : `What would you like to explore, ${state.userName}? Type "menu" to see my topics.`,
+      speech: state.lastTopic
+        ? "Glad you like it! Type \"tell me more\" and I'll move on to the next topic, or ask me something else."
+        : "What would you like to explore? Type \"menu\" to see my topics." }]);
     return;
   }
   if (/^(no|nope|nah|not really|no thanks)$/.test(clean)) {
@@ -570,10 +581,12 @@ function validateName(input) {
     return { ok: false, message: "That looks like a number rather than a name. Please type your name using letters, for example Aisyah." };
   }
   if (name.length > NAME_MAX_LENGTH) {
-    return { ok: false, message: `That name is ${name.length} characters long. Please keep it to ${NAME_MAX_LENGTH} characters or fewer. A nickname is fine!` };
+    return { ok: false, message: `That name is ${name.length} characters long. Please keep it to ${NAME_MAX_LENGTH} characters or fewer. A nickname is fine!`,
+      speech: `That name is too long. Please keep it to ${NAME_MAX_LENGTH} characters or fewer. A nickname is fine!` };
   }
   if (!/^\p{L}[\p{L}\s'.-]*$/u.test(name)) {
-    return { ok: false, message: "Names can only contain letters, spaces, hyphens (-), apostrophes (') and full stops. Please try again." };
+    return { ok: false, message: "Names can only contain letters, spaces, hyphens (-), apostrophes (') and full stops. Please try again.",
+      speech: "Names can only contain letters, spaces, hyphens, apostrophes and full stops. Please try again." };
   }
 
   // Capitalise the first letter of each word, keep the rest as typed
@@ -621,7 +634,7 @@ function handleNameAnswer(rawText) {
 
   const result = validateName(trimmed);
   if (!result.ok) {
-    botSay([{ type: "text", text: result.message }]);
+    botSay([{ type: "text", text: result.message, speech: result.speech }]);
     return;
   }
 
@@ -632,7 +645,7 @@ function handleNameAnswer(rawText) {
   if (state.pendingQuestion) {
     const question = state.pendingQuestion;
     state.pendingQuestion = null;
-    botSay([{ type: "text", text: `Now, back to your question: "${question}"` }]);
+    botSay([{ type: "text", text: `Now, back to your question: "${question}"`, speech: "Now, back to your question." }]);
     handleUserMessage(question);
   }
 }
@@ -702,6 +715,9 @@ function unvisitedRelated(entry) {
   return fresh.length ? fresh : entry.related.slice();
 }
 
+/** What Rubi says for a follow-up line. The topics in it change every time, so they are only shown. */
+const SUGGEST_SPEECH = "You can ask me about something else, or type \"tell me more\".";
+
 /** Follow-up line built from the topic's `related` links (semantic network). */
 function suggestionText(entry, extra) {
   let options = unvisitedRelated(entry);
@@ -727,9 +743,10 @@ function answerTopic(entry, options = {}) {
   const name = state.userName;
   const previous = state.lastTopic;
   const about = topicPhrase(entry);
-  let lead;
+  let lead, leadSpeech;
 
   if (options.viaMore && previous) {
+    leadSpeech = `Let's move on to ${about}.`;
     lead = `Since we just covered ${topicPhrase(previous)}, let's move on to ${about}, ${name}.`;
   } else if (options.aboutMe) {
     // The user asked Rubi about itself ("what are you made of?"): Rubi is a rebana ubi
@@ -748,7 +765,7 @@ function answerTopic(entry, options = {}) {
 
   const parts = [];
   if (options.note) parts.push({ type: "note", text: options.note });
-  parts.push({ type: "text", text: lead });
+  parts.push({ type: "text", text: lead, speech: leadSpeech });
   parts.push({
     type: "answer",
     text: entry.answer,
@@ -765,7 +782,7 @@ function answerTopic(entry, options = {}) {
   state.visited.add(entry.topic);
   state.fallbackCount = 0;
 
-  parts.push({ type: "suggest", text: suggestionText(entry, options.alsoMatched) });
+  parts.push({ type: "suggest", text: suggestionText(entry, options.alsoMatched), speech: SUGGEST_SPEECH });
   botSay(parts);
 }
 
@@ -788,7 +805,8 @@ function replyLastTopic() {
     botSay([{ type: "text", text: `We haven't picked a topic yet, ${state.userName}. Type "menu" to see what I know.` }]);
     return;
   }
-  botSay([{ type: "text", text: `We were talking about ${state.lastTopic.topic}, ${state.userName}. ${suggestionText(state.lastTopic)}` }]);
+  botSay([{ type: "text", text: `We were talking about ${topicPhrase(state.lastTopic)}, ${state.userName}. ${suggestionText(state.lastTopic)}`,
+    speech: [`We were talking about ${topicPhrase(state.lastTopic)}.`, SUGGEST_SPEECH] }]);
 }
 
 /** The opening menu: five areas (SECTIONS) instead of all 18 topics. */
@@ -887,7 +905,7 @@ function replyFallback(note) {
   if (note) parts.push({ type: "note", text: note });
   parts.push({ type: "text", text: FALLBACKS[state.fallbackCount % FALLBACKS.length](name) });
   if (state.lastTopic) {
-    parts.push({ type: "suggest", text: `We were just talking about ${state.lastTopic.topic}. ${suggestionText(state.lastTopic)}` });
+    parts.push({ type: "suggest", text: `We were just talking about ${topicPhrase(state.lastTopic)}. ${suggestionText(state.lastTopic)}`, speech: SUGGEST_SPEECH });
   }
   state.fallbackCount++;
   botSay(parts);
@@ -899,23 +917,35 @@ function replyFallback(note) {
 }
 
 /* =====================================================================
- * 7. SPEECH — speechSynthesis with mute toggle
- *    Adapted from the examples in MDN contributors (n.d.c). Browsers may block speech until the
- *    user has clicked or pressed a key (Beaufort, 2017; MDN contributors, n.d.b), so early messages are
- *    queued and spoken on the first interaction.
+ * 7. SPEECH — ready-made voice clips, with the device's own voice as a stand-in
+ *    The clips in voice/ were made with Kokoro-82M, a free AI voice, by
+ *    voice/build_voice.py. VOICE_CLIPS (voice-clips.js) lists what each clip says.
+ *    A line without a clip is read by speechSynthesis instead, adapted from the
+ *    examples in MDN contributors (n.d.c). Browsers may block sound until the user
+ *    has clicked or pressed a key (Beaufort, 2017; MDN contributors, n.d.b), so
+ *    early messages are queued and spoken on the first interaction.
  * ===================================================================== */
 const speech = {
-  supported: false,
+  supported: false,    // can play clips or use the device's voice
+  device: false,       // the browser has a voice of its own (speechSynthesis)
   muted: false,
   unlocked: true,
   voice: null,
-  pending: [],
+  player: null,        // one <audio> for every clip: iPhones only let it play later if a tap started it
+  queue: [],           // still to say: { clip, text }
+  current: null,       // being said now
+  pending: [],         // waiting for the first tap
   idleTimer: null,
   talkUntil: 0         // when the silent "talking" animation should end (voice off)
 };
 
+const CLIPS = typeof VOICE_CLIPS === "undefined" ? {} : VOICE_CLIPS;
+const SILENT_CLIP = { clip: "voice/silence.mp3", text: "" };
+
 function initSpeech() {
-  speech.supported = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+  speech.device = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+  if (typeof Audio !== "undefined") speech.player = new Audio();
+  speech.supported = speech.device || Boolean(speech.player);
   try {
     speech.muted = localStorage.getItem("rubi-muted") === "true";
   } catch (err) {
@@ -929,11 +959,13 @@ function initSpeech() {
     return;
   }
 
-  try {
-    pickVoice();
-    window.speechSynthesis.onvoiceschanged = pickVoice;   // voices load asynchronously in Chrome
-  } catch (err) {
-    console.warn("Could not load speech voices:", err);
+  if (speech.device) {
+    try {
+      pickVoice();
+      window.speechSynthesis.onvoiceschanged = pickVoice;   // voices load asynchronously in Chrome
+    } catch (err) {
+      console.warn("Could not load speech voices:", err);
+    }
   }
 
   // Before the first click/key press, Chrome refuses to speak (Beaufort, 2017; MDN contributors, n.d.b)
@@ -981,36 +1013,21 @@ function pickVoice() {
 }
 
 /**
- * Try to turn speech on from a tap, click or key press. iPhone and iPad Safari only
- * allow speech once something was spoken from a real tap, and they drop anything else
- * without an error. So Rubi stays locked, and tries again on the next tap, until the
- * browser has really accepted something.
+ * Try to turn the voice on from a tap, click or key press. Phones only let a page
+ * make sound after a real tap, so Rubi stays locked, and tries again on the next
+ * tap, until something has really started playing.
  */
 function unlockSpeech() {
-  if (speech.unlocked || speech.muted || !interactionActive()) return;
-  const queued = speech.pending.slice(-3);   // only the latest few, not a long backlog
-  try {
-    if (queued.length) {
-      queued.forEach(text => sayAloud(text));
-    } else {
-      sayAloud(".", 0);    // nothing to say yet: a silent one still allows later replies
-    }
-  } catch (err) {
-    console.warn("Could not turn on speech:", err);
-    return;
-  }
-  if (speechAccepted()) speechUnlocked();
-}
-
-/** True if the browser took the last thing Rubi said, instead of dropping it. */
-function speechAccepted() {
-  return window.speechSynthesis.speaking || window.speechSynthesis.pending;
+  if (speech.unlocked || speech.muted || speech.current || !interactionActive()) return;
+  // Only the latest few, not a long backlog. With nothing to say yet, a silent clip still allows later replies
+  speech.queue = speech.pending.length ? speech.pending.slice(-MAX_WAITING) : [SILENT_CLIP];
+  sayNext();
 }
 
 function speechUnlocked() {
   speech.unlocked = true;
   speech.pending = [];
-  setVoiceStatus(silentModeHint());
+  setVoiceStatus("");
 }
 
 /** iPhones can mute web speech in Silent Mode even though the drum recordings still play. */
@@ -1018,10 +1035,14 @@ function silentModeHint() {
   return isAppleTouch() ? "Can't hear me? Turn off Silent Mode and turn up the volume." : "";
 }
 
-/** Keep the text and ask for a tap, because the browser will not speak yet. */
-function waitForTap(text) {
+/** Keep what is left to say and ask for a tap, because the browser will not make sound yet. */
+function waitForTap() {
+  const left = (speech.current ? [speech.current] : []).concat(speech.queue).filter(line => line !== SILENT_CLIP);
+  speech.pending = speech.pending.filter(line => !left.includes(line)).concat(left);
+  speech.queue = [];
+  speech.current = null;
   speech.unlocked = false;
-  speech.pending.push(text);
+  setSpeaking(false);
   setVoiceStatus(voiceHint());
 }
 
@@ -1034,56 +1055,122 @@ function cleanForSpeech(text) {
     .trim();
 }
 
-function speak(text) {
-  if (!speech.supported || speech.muted) return;
-  const clean = cleanForSpeech(text);
-  if (!clean) return;
+/** The user's name is different every time, so the clips leave it out: "Sure, Aisyah." -> "Sure." */
+function withoutName(text) {
+  if (!state.userName) return text;
+  const name = state.userName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return text
+    .replace(new RegExp(`, ${name}(?=[,.!?:]|$)`, "g"), "")
+    .replace(new RegExp(`^Sorry ${name},`), "Sorry,");
+}
 
-  if (!speech.unlocked) {
-    waitForTap(clean);
+/** Find the clip for a line, or for each sentence in it. Without clips, the device's voice reads it. */
+function findClips(text) {
+  const toClip = line => (CLIPS[line] ? { clip: `voice/${CLIPS[line]}`, text: line } : null);
+  const line = CLIPS[text] ? text : withoutName(text);
+  if (toClip(line)) return [toClip(line)];
+  const sentences = (line.match(/[^.!?]+[.!?]*/g) || []).map(s => toClip(s.trim()));
+  if (sentences.length && sentences.every(Boolean)) return sentences;
+  return [{ clip: null, text: cleanForSpeech(text) }];
+}
+
+/** Say a list of lines, one after another. */
+function speak(lines) {
+  if (!speech.supported || speech.muted) return;
+  speech.queue.push(...lines.flatMap(findClips).filter(line => line.text));
+  if (!speech.current) sayNext();      // if the browser blocks it, playClip asks for a tap
+}
+
+/** Say the next line in the queue: its clip if there is one, otherwise the device's voice. */
+function sayNext() {
+  const line = speech.current = speech.queue.shift() || null;
+  if (!line) {
+    setSpeaking(false);
     return;
   }
+  if (line.clip && speech.player) playClip(line);
+  else sayWithDevice(line);
+}
 
+/** Play one clip. If it can't load, the device's voice reads the line instead. */
+function playClip(line) {
+  const player = speech.player;
+  const isCurrent = () => speech.current === line;
+  let failed = false;                  // the error event and play() can both report one problem
+  const standIn = reason => {
+    if (failed || !isCurrent()) return;
+    failed = true;
+    console.warn(`Voice clip "${line.clip}" could not play:`, reason);
+    sayWithDevice(line);
+  };
+  player.onended = () => { if (isCurrent()) sayNext(); };
+  player.onerror = () => standIn("file missing or unreadable");
+  player.src = line.clip;
+  const playing = player.play();
+  if (!playing || typeof playing.then !== "function") return;    // very old browsers
+  playing.then(() => {
+    if (!speech.unlocked) speechUnlocked();
+    if (isCurrent() && line.text) setSpeaking(true);
+  }).catch(err => {
+    if (!isCurrent()) return;                                     // stopped by the user
+    if (err.name === "NotAllowedError") waitForTap();
+    else if (err.name !== "AbortError") standIn(err);
+  });
+}
+
+/** Read a line with the browser's voice, sentence by sentence: Chrome can cut off long utterances. */
+function sayWithDevice(line) {
+  const isCurrent = () => speech.current === line;
+  const sentences = line.text.match(/[^.!?]+[.!?]*/g) || [];
+  if (!speech.device || !sentences.length) {
+    sayNext();
+    return;
+  }
+  let left = sentences.length;
   try {
-    sayAloud(clean);
-    if (!speechAccepted()) waitForTap(clean);
+    sentences.forEach(sentence => {
+      const utterance = new SpeechSynthesisUtterance(sentence.trim());
+      if (speech.voice) utterance.voice = speech.voice;
+      utterance.lang = speech.voice ? speech.voice.lang : "en-GB";
+      utterance.pitch = 1.1;
+      utterance.onstart = () => {
+        if (!isCurrent()) return;
+        if (!speech.unlocked) speechUnlocked();
+        setVoiceStatus(silentModeHint());
+        setSpeaking(true);
+      };
+      utterance.onend = () => {
+        if (!isCurrent()) return;
+        if (!speech.unlocked) waitForTap();            // it ended without ever starting
+        else if (--left === 0) sayNext();
+      };
+      utterance.onerror = event => {
+        if (!isCurrent()) return;
+        if (event.error === "not-allowed") {
+          waitForTap();
+        } else {
+          console.warn("Speech error:", event.error);
+          if (--left === 0) sayNext();
+        }
+      };
+      window.speechSynthesis.speak(utterance);
+    });
+    // iPhones drop speech that did not come from a tap, without an error
+    if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) waitForTap();
   } catch (err) {
     console.warn("Speech failed:", err);
     setVoiceStatus("Sorry, my voice isn't working right now. My text replies still work.");
+    sayNext();
   }
-}
-
-/** Hand text to the browser's voice, sentence by sentence: Chrome can cut off long utterances. */
-function sayAloud(text, volume = 1) {
-  const sentences = text.match(/[^.!?]+[.!?]*/g) || [text];
-  sentences.forEach(sentence => {
-    const utterance = new SpeechSynthesisUtterance(sentence.trim());
-    if (speech.voice) utterance.voice = speech.voice;
-    utterance.lang = speech.voice ? speech.voice.lang : "en-GB";
-    utterance.rate = 1;
-    utterance.pitch = 1.1;
-    utterance.volume = volume;
-    utterance.onstart = () => {
-      if (!speech.unlocked) speechUnlocked();
-      if (volume > 0) setSpeaking(true);
-    };
-    utterance.onend = () => setSpeaking(false);
-    utterance.onerror = event => {
-      setSpeaking(false);
-      if (event.error === "not-allowed") {
-        if (volume > 0) waitForTap(sentence.trim());
-        else speech.unlocked = false;
-      } else if (event.error !== "interrupted" && event.error !== "canceled") {
-        console.warn("Speech error:", event.error);
-      }
-    };
-    window.speechSynthesis.speak(utterance);
-  });
 }
 
 function stopSpeaking() {
   speech.talkUntil = 0;
-  if (speech.supported) {
+  speech.queue = [];
+  speech.pending = [];
+  speech.current = null;
+  if (speech.player) speech.player.pause();
+  if (speech.device) {
     try {
       window.speechSynthesis.cancel();
     } catch (err) {
@@ -1095,16 +1182,12 @@ function stopSpeaking() {
 
 function setMuted(muted) {
   speech.muted = muted;
-  if (muted) {
-    speech.pending = [];
-    stopSpeaking();
-  }
+  if (muted) stopSpeaking();
   try {
     localStorage.setItem("rubi-muted", String(muted));
   } catch (err) { /* storage blocked; the setting just won't be remembered */ }
   updateMuteButton();
-  // Hints about hearing Rubi only make sense while her voice is on
-  setVoiceStatus(muted || !speech.unlocked ? "" : silentModeHint());
+  setVoiceStatus("");
 }
 
 function updateMuteButton() {
@@ -1140,10 +1223,8 @@ function setSpeaking(isSpeaking, delay = 250) {
     // Silent talking (voice off): check again when it is due to end
     const silentLeft = speech.talkUntil - Date.now();
     if (silentLeft > 0) return setSpeaking(false, silentLeft);
-    // Otherwise the next utterance's onend, or botSay when its message is done, checks again
-    const stillTalking = botBusy > 0 ||
-      (speech.supported && (window.speechSynthesis.speaking || window.speechSynthesis.pending));
-    if (!stillTalking) ui.avatarPanel.classList.remove("is-speaking");
+    // Otherwise sayNext, or botSay when its message is done, checks again
+    if (!botBusy && !speech.current) ui.avatarPanel.classList.remove("is-speaking");
   }, delay);
 }
 
@@ -1498,12 +1579,12 @@ function renderMedia(item, row) {
   return figure;
 }
 
-/** What Rubi says aloud for a message (sources, notes and links are skipped). */
+/** The lines Rubi says aloud for a message (sources, notes and links are skipped). */
 function speechFor(parts) {
   return parts
     .filter(p => ["text", "answer", "suggest"].includes(p.type) || (p.type === "list" && p.speech))
-    .map(p => (p.speech !== undefined ? p.speech : p.text))
-    .join(" ");
+    .flatMap(p => (p.speech !== undefined ? p.speech : p.text))
+    .filter(Boolean);
 }
 
 function showTyping() {
@@ -1532,10 +1613,10 @@ function botSay(parts) {
     renderBotMessage(parts);
 
     const spoken = speechFor(parts);
-    if (spoken) {
+    if (spoken.length) {
       speak(spoken);
       // With the voice off, unavailable or not allowed yet, Rubi still "talks" for a moment
-      if (!speech.supported || speech.muted || !speech.unlocked) animateTalking(spoken);
+      if (!speech.supported || speech.muted || !speech.unlocked) animateTalking(spoken.join(" "));
     }
   }).catch(err => console.error("Could not show message:", err))
     .finally(() => {

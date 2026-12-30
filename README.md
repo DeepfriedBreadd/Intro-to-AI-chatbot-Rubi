@@ -21,7 +21,7 @@ npx http-server -c-1
 
 Then open the address it prints (usually http://127.0.0.1:8080). `-c-1` turns caching off so your edits show after a refresh.
 
-**Voice:** browsers only allow speech after you interact with the page. Rubi's greeting is spoken after your first tap, click or key press. On an iPhone, turn off Silent Mode, because it can mute the voice even though the drum still plays.
+**Voice:** Rubi speaks with ready-made voice clips, so she sounds the same on every device. Browsers only allow sound after you interact with the page, so her greeting is spoken after your first tap, click or key press.
 
 ---
 
@@ -34,6 +34,8 @@ Then open the address it prints (usually http://127.0.0.1:8080). `-c-1` turns ca
 | `knowledge.js` | Knowledge base: `SYNONYM_GROUPS`, `KNOWLEDGE_BASE` (topics) and `SOURCES` |
 | `bot.js` | Chat logic: NLP pipeline, intents, replies, speech, drum audio, rendering |
 | `assets/rubi-idle.png`, `assets/rubi-speaking.png` | Rubi's sprites with the background removed: idle, and mouth open while speaking (the team's own images; `avatar.png` is the original). `assets/rubi-face.png` is a crop of Rubi's face for the top bar |
+| `voice/` | Rubi's voice clips, and `build_voice.py`, which makes them (credited [below](#rubis-voice-voice)) |
+| `voice-clips.js` | List of what each clip says, made by `build_voice.py`. Don't edit it by hand |
 | `audio/` | Real rebana ubi sounds from a Creative Commons video (credited [below](#4-audio-audio)) |
 
 `knowledge.js` and `bot.js` are loaded with `<script>` tags, not `fetch()`, so the site works straight from `file://`.
@@ -152,9 +154,15 @@ The UMK thesis recommends digital games and simulations to interest young people
 
 Borrowed code is cited in the **Harvard Name** style, as the assignment cover sheet asks: the full references are at the top of `bot.js`, and each place that uses borrowed code gives the author and year.
 
+## Rubi's voice (`voice/`)
+
+The clips were made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), a free AI voice with an Apache 2.0 licence, using its British voice "Emma". `build_voice.py` runs it on our own computer, so nothing is sent to an online service. The script also has a list of how to say the Malay words, because the voice would otherwise use English rules.
+
+After changing any text that Rubi says (in `knowledge.js`, `bot.js` or `voice/lines.txt`), run `build_voice.py` again. Until then, the changed line is read by the device's own voice.
+
 ## Known limitations (ideas for Chapter 5)
 
 - Matching is keyword based, so a question can match the wrong topic if it uses words from several topics.
 - Only the user's name and last topic are remembered, and only until the page is refreshed.
-- Speech uses the voices installed on each device (a female English one if Rubi finds it), so Rubi sounds different on different phones and computers, and Malay words may be mispronounced.
+- The voice clips are made in advance, so Rubi doesn't say the user's name or read out the topics she suggests. They are only shown as text.
 - No speech recognition (voice input) yet.

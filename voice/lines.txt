@@ -1,0 +1,56 @@
+Before we begin, what's your name?
+Nice to meet you! I can tell you about five areas of the rebana ubi:
+Type an area, like "the craft", to see what's in it, or just ask me anything in your own words. You can play the drum on the "Play the drum" tab.
+Here's what I can tell you about:
+Happy to! Pick an area to start with:
+Here are my areas again in case they help:
+Here's every topic I know, grouped by area:
+These are the sources my team is using:
+Ask me about any topic and I'll show the source for that answer.
+Good question!
+Sure.
+Great choice.
+You can ask me about something else, or type "tell me more".
+I only see symbols there. Try asking me a question in words, like "How is the rebana ubi played?"
+I already know you by that name! What would you like to learn about the rebana ubi?
+Got it. I'll call you that from now on.
+I'll keep your old name for now.
+Of course! I never forget a friend of the drum.
+I'm Rubi, a rule-based chatbot. My name is short for "rebana ubi", and I'm here as your guide to this traditional Malay drum. I'm not a person, but I know my drums!
+As a chatbot, I was built by a student team for an Introduction to AI assignment, as an expert system about the rebana ubi.
+If you meant who makes real rebana ubi drums, ask me about the craftsmen.
+Sorry for the confusion! Ask me about one part of the drum at a time, such as its history, its parts or how it's played. Type "menu" to see my areas.
+My voice is back on!
+I'm in great rhythm, thanks for asking! What shall we explore about the rebana ubi?
+You're welcome!
+Ask me anything else about the rebana ubi.
+Goodbye! Thanks for learning about the rebana ubi with me. Come back any time!
+Glad you like it! Type "tell me more" and I'll move on to the next topic, or ask me something else.
+What would you like to explore? Type "menu" to see my topics.
+No problem. Ask me anything else about the rebana ubi whenever you're ready.
+That sounds interesting, but it's outside my drum circle! I'm only an expert on the rebana ubi. You could ask me how it's made or where it's played.
+I didn't catch a name there. The message was empty. What should I call you?
+That looks like a number rather than a name. Please type your name using letters, for example Aisyah.
+That name is too long. Please keep it to 30 characters or fewer. A nickname is fine!
+Names can only contain letters, spaces, hyphens, apostrophes and full stops. Please try again.
+Hello to you too! What should I call you?
+My voice is back on! What's your name?
+I'll show you everything I know right after we're introduced. What's your name?
+That sounds like a question! I'll answer it as soon as I know who I'm talking to. What's your name?
+Now, back to your question.
+We haven't picked a topic yet. Type "menu" to see what I know.
+I think you mean Ruby the programming language! I'm Rubi with an "i", short for rebana ubi, so coding is outside my expertise. I'm happy to talk drums, though: try asking how the rebana ubi is played.
+Ah, the ruby gemstone! It's a lovely jewel, but I'm Rubi with an "i", short for rebana ubi, so gems are outside my expertise. I can tell you about the drum instead: try asking about its history or how it's made.
+Did you mean me? I'm Rubi, spelled with an "i", short for rebana ubi. If you meant the ruby gemstone, that's outside my expertise, but ask me anything about the drum!
+Here's the inner drum! For more, open the "Play the drum" tab.
+Here's the outer drum! For more, open the "Play the drum" tab.
+Here's the inner drum! My recording couldn't load, so that was a computer-made stand-in.
+Here's the outer drum! My recording couldn't load, so that was a computer-made stand-in.
+Here's the rhythm demo! My recording couldn't load, so that was a computer-made stand-in.
+Sorry, I can't play sounds in this browser. You can still ask me all about the drum, though!
+Curious how it's really played? Ask me about playing technique.
+Sorry, I didn't quite catch that. I'm best at questions about the rebana ubi, such as how it's made or how it's played.
+Hmm, I'm not sure how to answer that. Could you ask it another way? For example: "What is it made of?"
+That one's beyond my drumsticks! I only know about the rebana ubi.
+Type a question about the rebana ubi, or "menu" to see my topics.
+Oops, something went wrong on my side. Could you try asking that another way?
