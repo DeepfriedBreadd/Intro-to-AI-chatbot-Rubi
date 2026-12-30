@@ -21,7 +21,7 @@ npx http-server -c-1
 
 Then open the address it prints (usually http://127.0.0.1:8080). `-c-1` turns caching off so your edits show after a refresh.
 
-**Voice:** browsers only allow speech after you interact with the page. Rubi's greeting is spoken after your first click or key press.
+**Voice:** browsers only allow speech after you interact with the page. Rubi's greeting is spoken after your first tap, click or key press. On an iPhone, turn off Silent Mode, because it can mute the voice even though the drum still plays.
 
 ---
 
@@ -156,5 +156,5 @@ Borrowed code is cited in the **Harvard Name** style, as the assignment cover sh
 
 - Matching is keyword based, so a question can match the wrong topic if it uses words from several topics.
 - Only the user's name and last topic are remembered, and only until the page is refreshed.
-- Speech uses the browser's built-in voices, so Malay words may be mispronounced.
+- Speech uses the voices installed on each device (a female English one if Rubi finds it), so Rubi sounds different on different phones and computers, and Malay words may be mispronounced.
 - No speech recognition (voice input) yet.

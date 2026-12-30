@@ -938,9 +938,15 @@ function initSpeech() {
 
   // Before the first click/key press, Chrome refuses to speak (Beaufort, 2017; MDN contributors, n.d.b)
   if (navigator.userActivation && !navigator.userActivation.hasBeenActive) speech.unlocked = false;
-  // A touch only counts once the finger lifts, so phones and tablets unlock on pointerup/touchend
-  ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(evt =>
+  // A touch only counts once the finger lifts, so phones and tablets unlock on touchend or click
+  ["touchend", "click", "keydown"].forEach(evt =>
     document.addEventListener(evt, unlockSpeech, { passive: true }));
+}
+
+/** True on iPhone and iPad (newer iPads call themselves a Mac, but have a touch screen). */
+function isAppleTouch() {
+  return /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 }
 
 /** True while the browser treats the current event as a real user interaction (MDN contributors, n.d.b). */
@@ -954,29 +960,69 @@ function voiceHint() {
   return touch ? "Tap anywhere to hear my voice." : "Click anywhere or press a key to hear my voice.";
 }
 
-/** Prefer an English voice; keep the browser default otherwise. */
+/**
+ * Female English voices on common devices, best first. Browsers do not say whether
+ * a voice is male or female, so Rubi has to look for them by name.
+ */
+const FEMALE_VOICES = [
+  "Google UK English Female", "Sonia", "Libby", "Hazel", "Susan",    // British: Chrome, Edge, Windows
+  "Martha", "Kate", "Serena", "Stephanie",                           // British: iPhone, iPad, Mac
+  "Samantha", "Karen", "Moira", "Tessa",                             // other English: iPhone, iPad, Mac
+  "Google US English", "Aria", "Jenny", "Zira"                       // American: Chrome, Edge, Windows
+];
+
+/** Prefer a female English voice, then any English voice; keep the browser default otherwise. */
 function pickVoice() {
-  const voices = window.speechSynthesis.getVoices();
-  speech.voice = voices.find(v => /^en-GB/i.test(v.lang)) ||
-                 voices.find(v => /^en/i.test(v.lang)) || null;
+  const english = window.speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  const wanted = FEMALE_VOICES.find(name => english.some(v => v.name.includes(name)));
+  speech.voice = english.find(v => wanted && v.name.includes(wanted)) ||
+                 english.find(v => /^en.GB/i.test(v.lang)) ||
+                 english[0] || null;
 }
 
+/**
+ * Try to turn speech on from a tap, click or key press. iPhone and iPad Safari only
+ * allow speech once something was spoken from a real tap, and they drop anything else
+ * without an error. So Rubi stays locked, and tries again on the next tap, until the
+ * browser has really accepted something.
+ */
 function unlockSpeech() {
-  if (speech.unlocked || !interactionActive()) return;
-  speech.unlocked = true;
-  setVoiceStatus("");
-  const queued = speech.pending.splice(0).slice(-3);   // only the latest few, not a long backlog
-  if (queued.length) {
-    queued.forEach(speak);
-  } else {
-    // iPhone and iPad Safari only allow speech once something was spoken from a tap,
-    // so speak a silent utterance now to allow the replies that come later
-    try {
-      const silent = new SpeechSynthesisUtterance(" ");
-      silent.volume = 0;
-      window.speechSynthesis.speak(silent);
-    } catch (err) { /* nothing to prime */ }
+  if (speech.unlocked || speech.muted || !interactionActive()) return;
+  const queued = speech.pending.slice(-3);   // only the latest few, not a long backlog
+  try {
+    if (queued.length) {
+      queued.forEach(text => sayAloud(text));
+    } else {
+      sayAloud(".", 0);    // nothing to say yet: a silent one still allows later replies
+    }
+  } catch (err) {
+    console.warn("Could not turn on speech:", err);
+    return;
   }
+  if (speechAccepted()) speechUnlocked();
+}
+
+/** True if the browser took the last thing Rubi said, instead of dropping it. */
+function speechAccepted() {
+  return window.speechSynthesis.speaking || window.speechSynthesis.pending;
+}
+
+function speechUnlocked() {
+  speech.unlocked = true;
+  speech.pending = [];
+  setVoiceStatus(silentModeHint());
+}
+
+/** iPhones can mute web speech in Silent Mode even though the drum recordings still play. */
+function silentModeHint() {
+  return isAppleTouch() ? "Can't hear me? Turn off Silent Mode and turn up the volume." : "";
+}
+
+/** Keep the text and ask for a tap, because the browser will not speak yet. */
+function waitForTap(text) {
+  speech.unlocked = false;
+  speech.pending.push(text);
+  setVoiceStatus(voiceHint());
 }
 
 /** Strip emoji and URLs that sound odd when read aloud. */
@@ -994,38 +1040,45 @@ function speak(text) {
   if (!clean) return;
 
   if (!speech.unlocked) {
-    speech.pending.push(clean);
-    setVoiceStatus(voiceHint());
+    waitForTap(clean);
     return;
   }
 
   try {
-    // Speak sentence by sentence: Chrome can cut off long utterances
-    const sentences = clean.match(/[^.!?]+[.!?]*/g) || [clean];
-    sentences.forEach(sentence => {
-      const utterance = new SpeechSynthesisUtterance(sentence.trim());
-      if (speech.voice) utterance.voice = speech.voice;
-      utterance.lang = speech.voice ? speech.voice.lang : "en-GB";
-      utterance.rate = 1;
-      utterance.pitch = 1.1;
-      utterance.onstart = () => setSpeaking(true);
-      utterance.onend = () => setSpeaking(false);
-      utterance.onerror = event => {
-        setSpeaking(false);
-        if (event.error === "not-allowed") {
-          speech.unlocked = false;
-          speech.pending.push(sentence.trim());
-          setVoiceStatus(voiceHint());
-        } else if (event.error !== "interrupted" && event.error !== "canceled") {
-          console.warn("Speech error:", event.error);
-        }
-      };
-      window.speechSynthesis.speak(utterance);
-    });
+    sayAloud(clean);
+    if (!speechAccepted()) waitForTap(clean);
   } catch (err) {
     console.warn("Speech failed:", err);
     setVoiceStatus("Sorry, my voice isn't working right now. My text replies still work.");
   }
+}
+
+/** Hand text to the browser's voice, sentence by sentence: Chrome can cut off long utterances. */
+function sayAloud(text, volume = 1) {
+  const sentences = text.match(/[^.!?]+[.!?]*/g) || [text];
+  sentences.forEach(sentence => {
+    const utterance = new SpeechSynthesisUtterance(sentence.trim());
+    if (speech.voice) utterance.voice = speech.voice;
+    utterance.lang = speech.voice ? speech.voice.lang : "en-GB";
+    utterance.rate = 1;
+    utterance.pitch = 1.1;
+    utterance.volume = volume;
+    utterance.onstart = () => {
+      if (!speech.unlocked) speechUnlocked();
+      if (volume > 0) setSpeaking(true);
+    };
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = event => {
+      setSpeaking(false);
+      if (event.error === "not-allowed") {
+        if (volume > 0) waitForTap(sentence.trim());
+        else speech.unlocked = false;
+      } else if (event.error !== "interrupted" && event.error !== "canceled") {
+        console.warn("Speech error:", event.error);
+      }
+    };
+    window.speechSynthesis.speak(utterance);
+  });
 }
 
 function stopSpeaking() {
@@ -1050,6 +1103,8 @@ function setMuted(muted) {
     localStorage.setItem("rubi-muted", String(muted));
   } catch (err) { /* storage blocked; the setting just won't be remembered */ }
   updateMuteButton();
+  // Hints about hearing Rubi only make sense while her voice is on
+  setVoiceStatus(muted || !speech.unlocked ? "" : silentModeHint());
 }
 
 function updateMuteButton() {
@@ -1109,16 +1164,22 @@ let rhythmAudio = null;                // the rhythm clip that is playing, if an
  * Start Web Audio from a real tap or key press. iPhone and iPad Safari keep an
  * audio context silent unless it was started from one, and the stand-in drum
  * sound only plays after the recording has failed to load, which is too
- * late to count. Once started here it stays allowed for later hits.
+ * late to count. Only called when a drum is played: starting it on other taps
+ * could cut Rubi off while she is speaking on an iPhone.
  */
 function primeAudio() {
-  if (!interactionActive()) return;
+  if (audioCtx || !interactionActive()) return;
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) return;
   try {
-    if (!audioCtx) audioCtx = new AudioContextClass();
-    if (audioCtx.state !== "running") audioCtx.resume();
+    audioCtx = new AudioContextClass();
+    audioCtx.resume();
   } catch (err) { /* no audio support; playDrum reports it */ }
+}
+
+/** The recording played, so the stand-in is not needed: let go of the device's sound. */
+function restAudio() {
+  if (audioCtx) audioCtx.suspend().catch(() => {});
 }
 
 /**
@@ -1128,6 +1189,7 @@ function primeAudio() {
 function playDrum(kind) {
   const sound = DRUM_SOUNDS[kind] || DRUM_SOUNDS.inner;
   flashPad(kind);
+  primeAudio();
   if (kind === "rhythm") {
     if (rhythmAudio) rhythmAudio.pause();   // start again instead of overlapping
     stopSpeaking();
@@ -1163,6 +1225,7 @@ function playDrum(kind) {
         playing.then(() => {
           if (settled) return;
           settled = true;
+          restAudio();
           // Credit the clip, but keep the rhythm's credit up while it is playing
           if (kind === "rhythm" || !rhythmAudio || rhythmAudio.paused) setPadStatus(soundCredit(kind));
           resolve("sample");
@@ -1182,7 +1245,7 @@ function playSynth(sound) {
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) throw new Error("Web Audio API is not supported");
   if (!audioCtx) audioCtx = new AudioContextClass();
-  if (audioCtx.state === "suspended") audioCtx.resume();
+  if (audioCtx.state !== "running") audioCtx.resume();
 
   const start = audioCtx.currentTime + 0.02;
   sound.synth.forEach(hit => synthHit(start + hit.t, hit.f));
@@ -1531,10 +1594,6 @@ function bindUi() {
   });
 
   ui.muteBtn.addEventListener("click", () => setMuted(!speech.muted));
-
-  // Allow drum sounds from the first tap or key press (needed on iPhone and iPad)
-  ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(evt =>
-    document.addEventListener(evt, primeAudio, { passive: true }));
 
   // The drum zones (inner, outer) and the rhythm button
   document.querySelectorAll("#panelDrum [data-sound]").forEach(pad => {
