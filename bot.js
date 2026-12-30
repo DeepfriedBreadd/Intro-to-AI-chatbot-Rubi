@@ -1019,8 +1019,11 @@ function pickVoice() {
  */
 function unlockSpeech() {
   if (speech.unlocked || speech.muted || speech.current || !interactionActive()) return;
-  // Only the latest few, not a long backlog. With nothing to say yet, a silent clip still allows later replies
-  speech.queue = speech.pending.length ? speech.pending.slice(-MAX_WAITING) : [SILENT_CLIP];
+  // Only the latest few, not a long backlog
+  const waiting = speech.pending.concat(speech.queue).filter(line => line !== SILENT_CLIP).slice(-MAX_WAITING);
+  // With nothing to say yet, or while the rhythm plays, a silent clip still allows later replies
+  speech.queue = waiting.length && !rhythmPlaying() ? waiting : [SILENT_CLIP].concat(waiting);
+  speech.pending = [];
   sayNext();
 }
 
@@ -1083,6 +1086,11 @@ function speak(lines) {
 
 /** Say the next line in the queue: its clip if there is one, otherwise the device's voice. */
 function sayNext() {
+  if (rhythmPlaying() && speech.queue[0] !== SILENT_CLIP) {
+    speech.current = null;             // don't talk over the rhythm: endRhythm carries on from here
+    setSpeaking(false);
+    return;
+  }
   const line = speech.current = speech.queue.shift() || null;
   if (!line) {
     setSpeaking(false);
@@ -1258,6 +1266,18 @@ function primeAudio() {
   } catch (err) { /* no audio support; playDrum reports it */ }
 }
 
+function rhythmPlaying() {
+  return Boolean(rhythmAudio) && !rhythmAudio.paused;
+}
+
+/** The rhythm has finished or stopped: clear its credit and let Rubi say what she was waiting to say. */
+function endRhythm(audio) {
+  if (!audio || rhythmAudio !== audio) return;      // an older clip that was started again
+  rhythmAudio = null;
+  setPadStatus("");
+  if (!speech.current) sayNext();
+}
+
 /** The recording played, so the stand-in is not needed: let go of the device's sound. */
 function restAudio() {
   if (audioCtx) audioCtx.suspend().catch(() => {});
@@ -1278,9 +1298,15 @@ function playDrum(kind) {
 
   return new Promise(resolve => {
     let settled = false;
+    let audio = null;
     const useFallback = reason => {
       if (settled) return;
       settled = true;
+      if (reason && reason.name === "AbortError") {      // stopped while loading, so nothing is wrong
+        resolve("sample");
+        return;
+      }
+      endRhythm(audio);
       console.warn(`Drum sample "${sound.file}" could not play:`, reason);
       try {
         playSynth(sound);
@@ -1295,11 +1321,11 @@ function playDrum(kind) {
 
     try {
       if (typeof Audio === "undefined") throw new Error("HTML audio is not supported");
-      const audio = new Audio(sound.file);
+      audio = new Audio(sound.file);
       audio.addEventListener("error", () => useFallback("file missing or unreadable"));
       if (kind === "rhythm") {
         rhythmAudio = audio;
-        audio.addEventListener("ended", () => { if (rhythmAudio === audio) setPadStatus(""); });
+        ["ended", "pause"].forEach(evt => audio.addEventListener(evt, () => endRhythm(audio)));
       }
       const playing = audio.play();
       if (playing && typeof playing.then === "function") {
@@ -1665,6 +1691,7 @@ function bindUi() {
     }
 
     stopSpeaking();
+    if (rhythmAudio) rhythmAudio.pause();     // a new message stops the rhythm too, so Rubi can answer
     addUserMessage(text);
     try {
       handleUserMessage(text);
